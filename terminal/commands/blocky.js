@@ -8,7 +8,7 @@ const BEST_KEY = 'diegiwg-blocky-best';
 const W = 32;
 const H = 18;
 const PADDLE_Y = H - 2;
-const PADDLE_W = 7;
+const PADDLE_W = 9;
 
 let bricks = [];
 let levelRng = null;
@@ -41,8 +41,8 @@ function resetBall() {
   paddleX = Math.floor((W - PADDLE_W) / 2);
   ballX = paddleX + PADDLE_W / 2;
   ballY = PADDLE_Y - 1;
-  vx = (levelRng() > 0.5 ? 1 : -1) * (0.25 + levelRng() * 0.25);
-  vy = -(0.45 + level * 0.05);
+  vx = (levelRng() > 0.5 ? 1 : -1) * (0.18 + levelRng() * 0.16);
+  vy = -(0.28 + level * 0.03);
 }
 
 function updateStatus(ctx) {
@@ -75,6 +75,10 @@ function launch() {
 
 function update(ctx) {
   if (over) return;
+  const held = ctx.ui?.held;
+  const direction = (held?.has('arrowleft') || held?.has('a') ? -1 : 0)
+    + (held?.has('arrowright') || held?.has('d') ? 1 : 0);
+  if (direction) movePaddle(direction * 0.6);
   if (!launched) {
     ballX = paddleX + PADDLE_W / 2;
     ballY = PADDLE_Y - 1;
@@ -93,7 +97,7 @@ function update(ctx) {
     ballY = PADDLE_Y - 1;
     vy = -Math.abs(vy);
     const hit = (ballX - (paddleX + PADDLE_W / 2)) / (PADDLE_W / 2);
-    vx = Math.max(-0.9, Math.min(0.9, hit * 0.9));
+    vx = Math.max(-0.7, Math.min(0.7, hit * 0.7));
     playBounce();
   }
 
@@ -152,7 +156,8 @@ function draw() {
           break;
         }
       }
-      if (y === PADDLE_Y && x >= paddleX && x < paddleX + PADDLE_W) {
+      const left = Math.floor(paddleX);
+      if (y === PADDLE_Y && x >= left && x < left + PADDLE_W) {
         char = '═';
         css = 'brick-paddle';
       }
@@ -172,14 +177,14 @@ const spec = {
   name: 'blocky',
   title: 'BLOCKY',
   instructions: (ctx) => ctx.messages.gameKeysBlocky,
-  fps: 30,
+  fps: 25,
   setup,
   update,
   draw,
   onKey(ctx, key) {
-    if (key === 'ArrowLeft' || key === 'a') { movePaddle(-2); return true; }
-    if (key === 'ArrowRight' || key === 'd') { movePaddle(2); return true; }
-    if (key === ' ' || key === 'ArrowUp' || key === 'w') { launch(); return true; }
+    if (key === 'ArrowLeft' || key === 'a') { movePaddle(-1); return true; }
+    if (key === 'ArrowRight' || key === 'd') { movePaddle(1); return true; }
+    if (key === ' ' || key === 'arrowup' || key === 'w') { launch(); return true; }
     return false;
   },
   actions: [

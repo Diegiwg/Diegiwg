@@ -2,7 +2,7 @@
 // The engine owns the terminal chrome, keyboard, loop, sound toggle and notices.
 
 import { escapeHTML, showNotice } from './util.js';
-import { toggleMute, isMuted } from './audio.js';
+import { toggleMute, isMuted, tone, playStart } from './audio.js';
 
 function maximizeTerminal(ctx) {
   document.querySelector('.page')?.classList.add('terminal-focused');
@@ -35,6 +35,8 @@ export function startGame(ctx, spec) {
   let boardNode = null;
   let timer = null;
   let keyHandler = null;
+  let keyUpHandler = null;
+  const held = new Set();
   const gameCtx = ctx;
 
   function render() {
@@ -55,6 +57,7 @@ export function startGame(ctx, spec) {
     const label = muted ? ctx.messages.soundOff : ctx.messages.soundOn;
     const button = node?.querySelector('.sound-toggle');
     if (button) button.textContent = label;
+    if (!muted) tone(700, 0.08, 'triangle', 0.06);
     notice(label);
   }
 
@@ -67,6 +70,11 @@ export function startGame(ctx, spec) {
       document.removeEventListener('keydown', keyHandler);
       keyHandler = null;
     }
+    if (keyUpHandler) {
+      document.removeEventListener('keyup', keyUpHandler);
+      keyUpHandler = null;
+    }
+    held.clear();
     if (node) {
       node.remove();
       node = null;
@@ -125,6 +133,7 @@ export function startGame(ctx, spec) {
   ctx.ui = {
     node,
     board: boardNode,
+    held,
     score: node.querySelector('.game-score'),
     best: node.querySelector('.game-best'),
     notice: (text, duration) => notice(text, duration),
@@ -134,10 +143,12 @@ export function startGame(ctx, spec) {
 
   setup(ctx);
   render();
+  playStart();
 
   keyHandler = (event) => {
     if (gameCtx.mode !== name) return;
-    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    const key = event.key.toLowerCase();
+    held.add(key);
     if (onKey(gameCtx, key) === true) {
       event.preventDefault();
       render();
@@ -153,12 +164,17 @@ export function startGame(ctx, spec) {
       toggleSound();
       return;
     }
-    if (key === 'Escape' || key === 'q') {
+    if (key === 'escape' || key === 'q') {
       event.preventDefault();
       exit();
     }
   };
   document.addEventListener('keydown', keyHandler);
+
+  keyUpHandler = (event) => {
+    held.delete(event.key.toLowerCase());
+  };
+  document.addEventListener('keyup', keyUpHandler);
 
   if (fps > 0) timer = setInterval(() => {
     update(gameCtx);

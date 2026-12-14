@@ -157,7 +157,7 @@ const spec = {
   draw,
   onKey(ctx, key) {
     const dirs = {
-      ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+      arrowleft: 'left', arrowright: 'right', arrowup: 'up', arrowdown: 'down',
       a: 'left', d: 'right', w: 'up', s: 'down',
     };
     const dir = dirs[key];

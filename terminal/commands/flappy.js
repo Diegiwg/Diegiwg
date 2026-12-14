@@ -127,7 +127,7 @@ const spec = {
   update,
   draw,
   onKey(ctx, key) {
-    if (key === ' ' || key === 'ArrowUp' || key === 'w') {
+    if (key === ' ' || key === 'arrowup' || key === 'w') {
       flap();
       return true;
     }
