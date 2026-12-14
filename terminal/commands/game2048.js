@@ -119,6 +119,7 @@ function render() {
 
 function newGame(ctx) {
   ctxRef = ctx;
+  ctx.resetRandom();
   board = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
   score = 0;
   won = false;

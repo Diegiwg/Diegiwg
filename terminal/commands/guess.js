@@ -12,6 +12,7 @@ function renderBuffer() {
 }
 
 function restart(ctx) {
+  ctx.resetRandom();
   state = { target: Math.floor(ctx.random() * 100) + 1, tries: 0 };
   buffer = '';
   renderBuffer();

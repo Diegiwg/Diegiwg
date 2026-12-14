@@ -12,6 +12,7 @@ export default {
       return;
     }
     const seed = Math.floor(value) >>> 0;
+    ctx.seed = seed;
     ctx.rng = mulberry32(seed);
     ctx.print(ctx.messages.seedSet.replace('{seed}', String(seed)));
   },

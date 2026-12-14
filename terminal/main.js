@@ -1,7 +1,7 @@
 // Interactive terminal. Commands live in ./commands/ and are registered by build.py.
 
 import { commands } from './registry.js';
-import { fill, escapeHTML } from './util.js';
+import { fill, escapeHTML, mulberry32 } from './util.js';
 
 const node = document.getElementById('terminal-data');
 if (!node) throw new Error('terminal-data missing');
@@ -40,9 +40,18 @@ const ctx = {
   history: [],
   historyIndex: 0,
   rng: null,
+  seed: null,
 
   random() {
     return this.rng ? this.rng() : Math.random();
+  },
+
+  resetRandom() {
+    if (this.seed === null) {
+      this.rng = null;
+      return;
+    }
+    this.rng = mulberry32(this.seed);
   },
 
   print(text, className = 'line out') {
