@@ -108,6 +108,7 @@ function update(ctx) {
       return;
     }
   }
+  updateStatus(ctx);
 }
 
 function draw() {
