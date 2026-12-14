@@ -378,12 +378,16 @@ nav a.lang:focus-visible {
 .term-input-line { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
 .prompt-label { margin: 0; flex: none; white-space: nowrap; }
 .term-input {
+  appearance: none;
+  -webkit-appearance: none;
   flex: 1;
   min-width: 0;
   padding: 0;
   color: var(--fg);
   background: transparent;
   border: 0;
+  border-radius: 0;
+  box-shadow: none;
   outline: 0;
   font: inherit;
   font-size: clamp(12px, 3.5vw, 14px);
@@ -394,32 +398,24 @@ nav a.lang:focus-visible {
 .game { margin-top: 12px; max-width: 340px; }
 .game-head { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
 .game-title { color: var(--green); font-weight: 700; letter-spacing: 2px; }
-.game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 200px; }
-.tile {
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  font-weight: 700;
-  background: #070b10;
-  border: 1px solid var(--line);
-  box-shadow: 2px 2px 0 #000;
+.game-board {
+  margin: 8px 0 0;
+  color: var(--green);
+  font-size: clamp(10px, 2.6vw, 14px);
+  line-height: 1.1;
+  white-space: pre;
+  text-shadow: 0 0 8px rgba(0, 255, 163, .25);
 }
-.tile.v2 { background: var(--green); color: #050a0f; }
-.tile.v4 { background: var(--cyan); color: #050a0f; }
-.tile.v8 { background: var(--amber); color: #050a0f; }
-.tile.v16 { background: var(--pink); color: #050a0f; }
-.tile.v32 { background: #b088ff; color: #050a0f; }
-.tile.v64 { background: #ff8a3d; color: #050a0f; }
-.tile.v128 { background: var(--green); color: #050a0f; box-shadow: 0 0 10px rgba(0, 255, 163, .5); }
-.tile.v256, .tile.v512, .tile.v1024, .tile.v2048 { background: var(--amber); color: #050a0f; box-shadow: 0 0 12px rgba(255, 204, 85, .6); }
 .game-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .game-dpad { display: none; }
 .game button {
+  appearance: none;
+  -webkit-appearance: none;
   padding: 4px 10px;
   color: var(--cyan);
   background: var(--panel-alt);
   border: 1px solid var(--line);
+  border-radius: 0;
   box-shadow: 2px 2px 0 #000;
   font: inherit;
   font-size: 12px;
@@ -428,7 +424,6 @@ nav a.lang:focus-visible {
 .game button:hover, .game button:focus-visible { color: var(--green); border-color: var(--green); outline: none; }
 
 @media (max-width: 720px) {
-  .game-grid { max-width: 220px; }
   .game-dpad {
     display: grid;
     grid-template-columns: repeat(3, 38px);

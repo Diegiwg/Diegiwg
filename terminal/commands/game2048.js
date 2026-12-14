@@ -90,13 +90,27 @@ function move(ctx, dir) {
   }
 }
 
+function renderBoard() {
+  const cell = (value) => (value ? String(value).padStart(4) : '    ');
+  const row = (values) => `│${values.map(cell).join('│')}│`;
+  const middle = '├────┼────┼────┼────┤';
+  return [
+    '┌────┬────┬────┬────┐',
+    row(board[0]),
+    middle,
+    row(board[1]),
+    middle,
+    row(board[2]),
+    middle,
+    row(board[3]),
+    '└────┴────┴────┴────┘',
+  ].join('\n');
+}
+
 function render() {
   if (!node) return;
-  node.querySelectorAll('.tile').forEach((cell, index) => {
-    const value = board[Math.floor(index / 4)][index % 4];
-    cell.className = `tile v${value}`;
-    cell.textContent = value || '';
-  });
+  const boardNode = node.querySelector('.game-board');
+  if (boardNode) boardNode.textContent = renderBoard();
   const scoreNode = node.querySelector('.game-score');
   if (scoreNode) scoreNode.textContent = `${ctxRef.messages.score}: ${score}`;
   const bestNode = node.querySelector('.game-best');
@@ -125,7 +139,7 @@ function buildNode(ctx) {
       <span class="game-best"></span>
     </div>
     <p class="line out">${escapeHTML(ctx.messages.arrows)}</p>
-    <div class="game-grid">${'<div class="tile v0"></div>'.repeat(16)}</div>
+    <pre class="game-board" aria-label="2048 board"></pre>
     <div class="game-controls">
       <button type="button" data-action="new">${escapeHTML(ctx.messages.newGame)}</button>
       <button type="button" data-action="exit">${escapeHTML(ctx.messages.exitGame)}</button>
