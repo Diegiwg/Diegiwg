@@ -252,6 +252,16 @@ export default {
       }
     }
 
+    if (options.rows > 6 || options.cols > 6) {
+      document.querySelector('.page')?.classList.add('terminal-focused');
+      const button = document.getElementById('term-expand');
+      if (button) {
+        button.textContent = '[ min ]';
+        button.title = ctx.messages.restoreTerminal;
+        button.setAttribute('aria-label', ctx.messages.restoreTerminal);
+      }
+    }
+
     ctx.setMode('2048', game);
     newGame(ctx, options);
     node = buildNode(ctx);
