@@ -431,6 +431,15 @@ nav a.lang:focus-visible {
 .game-input-line { margin: 8px 0 0; font-size: clamp(12px, 3.5vw, 14px); }
 .game-typed { color: var(--green); }
 .ascii-out { white-space: pre-line; }
+.game-notice {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: var(--amber);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.game-notice.visible { opacity: 1; }
 
 .term-input-line { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
 .prompt-label { margin: 0; flex: none; white-space: nowrap; }

@@ -4,6 +4,21 @@ export function fill(template, vars = {}) {
   return String(template).replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? '');
 }
 
+// One transient notice area per game: replaces the previous message and fades out.
+export function showNotice(text, duration = 2400) {
+  const element = document.querySelector('.game-notice');
+  if (!element) return;
+  clearTimeout(element._noticeTimer);
+  element.textContent = text;
+  element.classList.add('visible');
+  element._noticeTimer = setTimeout(() => {
+    element.classList.remove('visible');
+    setTimeout(() => {
+      if (!element.classList.contains('visible')) element.textContent = '';
+    }, 300);
+  }, duration);
+}
+
 // Hash the UTF-8 bytes of a string into a 32-bit seed (FNV-1a).
 export function seedFromString(value) {
   const bytes = new TextEncoder().encode(String(value));

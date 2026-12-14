@@ -1,6 +1,6 @@
 // guess - number guessing game. The browser input is hidden; keys drive the game.
 
-import { escapeHTML } from '../util.js';
+import { escapeHTML, showNotice } from '../util.js';
 import { playHint, playWin } from '../audio.js';
 
 let state = null;
@@ -36,18 +36,19 @@ function submit(ctx) {
   buffer = '';
   renderBuffer();
   if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
-    ctx.print(ctx.messages.guessInvalid);
+    showNotice(ctx.messages.guessInvalid);
     return;
   }
   state.tries += 1;
   if (guess === state.target) {
     playWin();
-    ctx.print(ctx.messages.guessWin.replace('{n}', String(state.tries)));
-    exit(ctx);
+    state.done = true;
+    showNotice(ctx.messages.guessWin.replace('{n}', String(state.tries)), 1800);
+    setTimeout(() => exit(ctx), 1400);
     return;
   }
   playHint();
-  ctx.print(guess > state.target ? ctx.messages.guessHigh : ctx.messages.guessLow);
+  showNotice(guess > state.target ? ctx.messages.guessHigh : ctx.messages.guessLow);
 }
 
 const game = { exit };
@@ -65,13 +66,14 @@ export default {
     node.className = 'game game-guess';
     node.innerHTML = `
       <p class="line out">${escapeHTML(ctx.messages.gameKeysGuess)}</p>
-      <p class="game-input-line">&gt; <span class="game-typed"></span></p>`;
+      <p class="game-input-line">&gt; <span class="game-typed"></span></p>
+      <p class="game-notice" aria-live="polite"></p>`;
     typedNode = node.querySelector('.game-typed');
     ctx.printHTML(node);
     renderBuffer();
 
     handler = (event) => {
-      if (ctx.mode !== 'guess') return;
+      if (ctx.mode !== 'guess' || !state || state.done) return;
       const key = event.key;
 
       if (key >= '0' && key <= '9') {

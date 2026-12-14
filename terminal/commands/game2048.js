@@ -1,6 +1,6 @@
 // 2048 - ASCII board, dynamic size (--board 9x9) and string seeds (--seed text).
 
-import { fill, escapeHTML, mulberry32, seedFromString } from '../util.js';
+import { fill, escapeHTML, mulberry32, seedFromString, showNotice } from '../util.js';
 import { playMove, playMerge, playWin, playOver, toggleMute, isMuted } from '../audio.js';
 
 const BEST_KEY = 'diegiwg-2048-best';
@@ -96,12 +96,12 @@ function move(ctx, dir) {
   if (!won && board.some((row) => row.includes(2048))) {
     won = true;
     playWin();
-    ctx.print(ctx.messages.win2048);
+    showNotice(ctx.messages.win2048, 4000);
   }
   if (!canMove()) {
     over = true;
     playOver();
-    ctx.print(fill(ctx.messages.over2048, { score }));
+    showNotice(fill(ctx.messages.over2048, { score }), 4000);
   }
 }
 
@@ -160,7 +160,7 @@ function toggleSound(ctx) {
   const label = muted ? ctx.messages.soundOff : ctx.messages.soundOn;
   const button = node?.querySelector('.sound-toggle');
   if (button) button.textContent = label;
-  ctx.print(label);
+  showNotice(label);
 }
 
 function buildNode(ctx) {
@@ -179,6 +179,7 @@ function buildNode(ctx) {
       <button type="button" data-action="exit">${escapeHTML(ctx.messages.exitGame)}</button>
       <button type="button" data-action="sound" class="sound-toggle">${escapeHTML(isMuted() ? ctx.messages.soundOff : ctx.messages.soundOn)}</button>
     </div>
+    <p class="game-notice" aria-live="polite"></p>
     <div class="game-dpad">
       <button type="button" data-dir="up">↑</button>
       <button type="button" data-dir="left">←</button>
