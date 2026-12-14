@@ -159,7 +159,7 @@ nav a.lang:focus-visible {
   justify-content: center;
   min-height: 260px;
   padding: clamp(20px, 3vh, 32px) clamp(14px, 4vw, 22px);
-  overflow-x: auto;
+  overflow: hidden;
 }
 
 .window-body > * { flex: none; max-width: 100%; }
@@ -331,6 +331,25 @@ nav a.lang:focus-visible {
   }
 
   .window-body { flex: 1; min-height: 0; }
+}
+
+/* short desktop viewports: keep everything inside the screen, no scrollbars */
+@media (min-width: 721px) and (max-height: 800px) {
+  .page { padding-top: 12px; padding-bottom: 12px; }
+  .topbar { padding-bottom: 10px; margin-bottom: 12px; }
+  .ascii-logo {
+    font-size: clamp(4px, min(1.9vw, 1.2vh), 11px);
+    margin-bottom: 10px;
+  }
+  .line { margin: 4px 0; }
+  .window-body { padding: 16px 18px; }
+  .grid { margin-top: 12px; gap: 14px; }
+  .panel { padding: 12px 14px; }
+  .panel h2 { margin-bottom: 6px; padding-bottom: 6px; }
+  .panel p { margin-bottom: 6px; font-size: 13px; }
+  .links { gap: 4px; }
+  .links a { padding: 5px 10px; font-size: 12px; }
+  .footer { margin-top: 12px; padding-top: 8px; }
 }
 
 /* --- ajustes para telas estreitas --- */
