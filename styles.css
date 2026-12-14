@@ -488,6 +488,11 @@ nav a.lang:focus-visible {
 .tile-v.v512,
 .tile-v.v1024,
 .tile-v.v2048 { color: #fff; text-shadow: 0 0 10px currentColor; }
+
+.flappy-board { line-height: 1; letter-spacing: 0; }
+.fly-bird { color: var(--amber); text-shadow: 0 0 8px var(--amber); }
+.fly-pipe { color: var(--green); }
+.fly-ground { color: var(--muted); }
 .game-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .game-dpad { display: none; }
 .game button {

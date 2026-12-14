@@ -37,6 +37,9 @@ export function playWin() {
   setTimeout(() => tone(880, 0.2, 'triangle', 0.05), 130);
 }
 export function playOver() { tone(160, 0.3, 'sawtooth', 0.04); }
+export function playFlap() { tone(620, 0.045, 'triangle', 0.025); }
+export function playScore() { tone(900, 0.07, 'square', 0.03); }
+export function playHit() { tone(110, 0.28, 'sawtooth', 0.045); }
 
 export function toggleMute() {
   muted = !muted;
