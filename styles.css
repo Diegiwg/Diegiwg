@@ -288,6 +288,9 @@ nav a.lang:focus-visible {
 .links a:hover span,
 .links a:focus-visible span { color: var(--cyan); }
 
+#contact .links a { font-size: 12px; }
+#contact .links a span { font-size: 11px; }
+
 /* --- rodape --- */
 .footer {
   display: flex;

@@ -45,12 +45,14 @@ sections:
     type: text
     en:
       title: about
-      text: "Diego, known as diegiwg online. Developer and sysadmin building servers, automation and small tools."
-      hint: "My personal lab, hand-written in HTML and CSS."
+      text: "Diego Queiroz, known online as diegiwg. Developer and sysadmin building servers, automation and small tools."
+      hint: "Find me on GitHub, GitLab and LinkedIn. Personal lab, hand-written in HTML and CSS."
+      note: "Generated with AI assistance."
     pt-BR:
       title: sobre
-      text: "Diego, diegiwg na internet. Dev e sysadmin que constrói servidores, automação e ferramentas."
-      hint: "Meu laboratório pessoal, feito à mão em HTML e CSS."
+      text: "Diego Queiroz, conhecido online como diegiwg. Dev e sysadmin que constrói servidores, automação e ferramentas."
+      hint: "Me ache no GitHub, GitLab e LinkedIn. Laboratório pessoal, feito à mão em HTML e CSS."
+      note: "Gerado com ajuda de IA."
 
   - id: contact
     type: links

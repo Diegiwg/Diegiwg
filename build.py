@@ -54,7 +54,11 @@ def render_link(item):
     label = esc(item.get("label", ""))
     note = item.get("note")
     note_html = f' <span>// {esc(note)}</span>' if note else ""
-    return f'            <li><a href="{safe_url(item.get("url", "#"))}">{label}{note_html}</a></li>'
+    return (
+        f'            <li><a href="{safe_url(item.get("url", "#"))}" '
+        'target="_blank" rel="noopener noreferrer">'
+        f'{label}{note_html}</a></li>'
+    )
 
 
 def render_section(section, code):
@@ -70,6 +74,8 @@ def render_section(section, code):
         out.append(f'          <p>{esc(block["text"])}</p>')
     if block.get("hint"):
         out.append(f'          <p class="hint">{esc(block["hint"])}</p>')
+    if block.get("note"):
+        out.append(f'          <p class="hint">{esc(block["note"])}</p>')
 
     if kind == "chips":
         chips = "".join(f"<li>{esc(i)}</li>" for i in block.get("items", []))
