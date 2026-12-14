@@ -1,7 +1,8 @@
 // Mini game engine: each game provides setup / update / draw / onKey callbacks.
 // The engine owns the terminal chrome, keyboard, loop, sound toggle and notices.
 
-import { escapeHTML, showNotice, toggleMute, isMuted } from './util.js';
+import { escapeHTML, showNotice } from './util.js';
+import { toggleMute, isMuted } from './audio.js';
 
 function maximizeTerminal(ctx) {
   document.querySelector('.page')?.classList.add('terminal-focused');
