@@ -4,6 +4,17 @@ export function fill(template, vars = {}) {
   return String(template).replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? '');
 }
 
+// Hash the UTF-8 bytes of a string into a 32-bit seed (FNV-1a).
+export function seedFromString(value) {
+  const bytes = new TextEncoder().encode(String(value));
+  let hash = 2166136261 >>> 0;
+  for (const byte of bytes) {
+    hash ^= byte;
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return hash >>> 0;
+}
+
 // Deterministic PRNG so a seed replays the same game sequence.
 export function mulberry32(seed) {
   let a = seed >>> 0;

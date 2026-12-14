@@ -1,4 +1,4 @@
-// cat - read a virtual file: cat about.txt
+// cat - read a virtual file, or trigger a filename-based easter egg.
 
 import { fill } from '../util.js';
 
@@ -7,10 +7,22 @@ export default {
   key: 'cat',
   run(ctx) {
     const name = ctx.args[0];
-    if (!name || !(name in ctx.t.files)) {
-      ctx.print(fill(ctx.messages.unknown, { cmd: `cat ${name || ''}` }));
+    if (!name) {
+      ctx.print(ctx.messages.catUsage);
       return;
     }
-    ctx.print(ctx.t.files[name]);
+    if (name in ctx.t.files) {
+      ctx.print(ctx.t.files[name]);
+      return;
+    }
+
+    const key = name.toLowerCase().replace(/^.*\//, '').replace(/\.[^.]+$/, '');
+    const eggs = ctx.t.easterEggs || {};
+    if (key in eggs) {
+      ctx.print(eggs[key], 'line out ascii-out');
+      return;
+    }
+
+    ctx.print(fill(ctx.messages.fileNotFound, { file: name }));
   },
 };

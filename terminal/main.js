@@ -23,6 +23,7 @@ const form = document.getElementById('term-form');
 const input = document.getElementById('term-input');
 const prompt = payload.prompt;
 const promptHTML = `<span class="user">${escapeHTML(prompt.user)}</span>:<span class="path">${escapeHTML(prompt.path)}</span>$`;
+const initialSeed = Date.now() >>> 0;
 
 const ctx = {
   t,
@@ -39,18 +40,14 @@ const ctx = {
   activeGame: null,
   history: [],
   historyIndex: 0,
-  rng: null,
-  seed: null,
+  rng: mulberry32(initialSeed),
+  seed: initialSeed,
 
   random() {
-    return this.rng ? this.rng() : Math.random();
+    return this.rng();
   },
 
   resetRandom() {
-    if (this.seed === null) {
-      this.rng = null;
-      return;
-    }
     this.rng = mulberry32(this.seed);
   },
 

@@ -1,6 +1,7 @@
 // guess - number guessing game. The browser input is hidden; keys drive the game.
 
 import { escapeHTML } from '../util.js';
+import { playHint, playWin } from '../audio.js';
 
 let state = null;
 let buffer = '';
@@ -40,10 +41,12 @@ function submit(ctx) {
   }
   state.tries += 1;
   if (guess === state.target) {
+    playWin();
     ctx.print(ctx.messages.guessWin.replace('{n}', String(state.tries)));
     exit(ctx);
     return;
   }
+  playHint();
   ctx.print(guess > state.target ? ctx.messages.guessHigh : ctx.messages.guessLow);
 }
 

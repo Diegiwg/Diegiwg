@@ -416,6 +416,12 @@ nav a.lang:focus-visible {
 
 .page.terminal-focused .window-body { flex: 1; min-height: 0; }
 
+.page.terminal-focused .game { margin-top: 6vh; }
+.page.terminal-focused .game-board { font-size: clamp(12px, 2.2vh, 20px); }
+.page.terminal-focused .game-board.board-wide { font-size: clamp(9px, 1.7vh, 14px); }
+.page.terminal-focused .game-board.board-huge { font-size: clamp(6px, 1.1vh, 9px); }
+.page.terminal-focused .game-board.board-massive { font-size: clamp(4px, .8vh, 6px); }
+
 /* --- interactive terminal --- */
 #terminal-body { scrollbar-width: none; }
 #terminal-body::-webkit-scrollbar { display: none; }
@@ -424,6 +430,7 @@ nav a.lang:focus-visible {
 #term-banner[hidden], .term-input-line[hidden] { display: none; }
 .game-input-line { margin: 8px 0 0; font-size: clamp(12px, 3.5vw, 14px); }
 .game-typed { color: var(--green); }
+.ascii-out { white-space: pre-line; }
 
 .term-input-line { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
 .prompt-label { margin: 0; flex: none; white-space: nowrap; }
@@ -445,7 +452,7 @@ nav a.lang:focus-visible {
 }
 .term-input::placeholder { color: var(--muted); opacity: .7; }
 
-.game { margin-top: 12px; max-width: 340px; }
+.game { margin: 12px auto 0; width: max-content; max-width: 100%; }
 .game-head { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
 .game-title { color: var(--green); font-weight: 700; letter-spacing: 2px; }
 .game-board {
@@ -456,6 +463,22 @@ nav a.lang:focus-visible {
   white-space: pre;
   text-shadow: 0 0 8px rgba(0, 255, 163, .25);
 }
+.game-board.board-wide { font-size: clamp(7px, 1.5vw, 10px); }
+.game-board.board-huge { font-size: clamp(5px, 1vw, 7px); }
+.game-board.board-massive { font-size: clamp(3px, .7vw, 5px); }
+
+.tile-v { font-weight: 700; }
+.tile-v.v2 { color: var(--green); }
+.tile-v.v4 { color: var(--cyan); }
+.tile-v.v8 { color: var(--amber); }
+.tile-v.v16 { color: var(--pink); }
+.tile-v.v32 { color: #b088ff; }
+.tile-v.v64 { color: #ff8a3d; }
+.tile-v.v128,
+.tile-v.v256,
+.tile-v.v512,
+.tile-v.v1024,
+.tile-v.v2048 { color: #fff; text-shadow: 0 0 10px currentColor; }
 .game-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .game-dpad { display: none; }
 .game button {
