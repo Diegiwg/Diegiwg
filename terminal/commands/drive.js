@@ -1,29 +1,43 @@
-// drive - dodge traffic. Choose car or bike at start.
+// drive - dodge traffic. Cars and bikes drawn as multi-row ASCII sprites.
 
 import { startGame } from '../engine.js';
 import { fill } from '../util.js';
 import { playHit, playBounce } from '../audio.js';
 
-const W = 30;
-const H = 16;
+const W = 40;
+const H = 22;
 const PLAYER_Y = H - 3;
 
+const CAR_SPRITE = [' /█\\ ', '[███]', ' o o '];
+const BIKE_SPRITE = [' ^ ', '[o]', ' | '];
+
 const VEHICLES = {
-  car: { lanes: 3, width: 3, glyph: '▣', accel: 0.07, brake: 0.11, max: 2.2, name: 'CAR' },
-  bike: { lanes: 4, width: 1, glyph: '^', accel: 0.1, brake: 0.15, max: 2.6, name: 'BIKE' },
+  car: {
+    lanes: 3, width: 5, sprite: CAR_SPRITE,
+    accel: 0.07, brake: 0.11, max: 2.2, name: 'CAR',
+  },
+  bike: {
+    lanes: 4, width: 3, sprite: BIKE_SPRITE,
+    accel: 0.1, brake: 0.15, max: 2.6, name: 'BIKE',
+  },
+};
+
+const TRAFFIC = {
+  car: { width: 5, glyph: '█████', css: 'obs-car' },
+  moto: { width: 3, glyph: '▐▐▐', css: 'obs-moto' },
+  person: { width: 1, glyph: '☻', css: 'obs-person' },
 };
 
 let vehicle = 'car';
 let speed = 1;
 let distance = 0;
 let obstacles = [];
-let playerX = 13;
+let playerX = 17;
 let spawnCounter = 0;
 let over = false;
 let best = 0;
-let ctxRef = null;
 
-function stats() {
+function config() {
   return VEHICLES[vehicle];
 }
 
@@ -31,40 +45,43 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
-function laneCenters(count) {
-  const step = (W - 2) / Math.max(1, count - 1);
+function laneCenters(count, objectWidth) {
+  const usable = W - objectWidth - 2;
+  const step = count > 1 ? usable / (count - 1) : 0;
   return Array.from({ length: count }, (_, i) => 1 + Math.round(i * step));
 }
 
 function updateStatus(ctx) {
-  const config = stats();
+  const current = config();
   if (ctx.ui?.score) ctx.ui.score.textContent = `${Math.floor(distance)} m`;
   if (ctx.ui?.best) {
-    ctx.ui.best.textContent = `${config.name}  ${speed.toFixed(1)}x  ${ctx.messages.best}: ${best}`;
+    ctx.ui.best.textContent = `${current.name}  ${speed.toFixed(1)}x  ${ctx.messages.best}: ${best}`;
   }
 }
 
 function setup(ctx) {
-  ctxRef = ctx;
   ctx.resetRandom();
-  const config = stats();
+  const current = config();
   speed = 1;
   distance = 0;
   obstacles = [];
   spawnCounter = 0;
   over = false;
-  playerX = laneCenters(config.lanes)[Math.floor(config.lanes / 2)] - Math.floor(config.width / 2);
+  const centers = laneCenters(current.lanes, current.width);
+  playerX = centers[Math.floor(current.lanes / 2)] - Math.floor(current.width / 2);
   try { best = Number(localStorage.getItem(`diegiwg-drive-best-${vehicle}`)) || 0; } catch { best = 0; }
   updateStatus(ctx);
-  ctx.ui?.notice(fill(ctx.messages.driveSelected, { name: config.name }));
+  ctx.ui?.notice(fill(ctx.messages.driveSelected, { name: current.name }));
 }
 
 function spawnObstacle(ctx) {
+  const current = config();
   const roll = ctx.random();
   const type = roll < 0.5 ? 'car' : (roll < 0.8 ? 'moto' : 'person');
-  const width = type === 'car' ? 3 : (type === 'moto' ? 2 : 1);
-  const x = Math.floor(ctx.random() * (W - width - 2)) + 1;
-  obstacles.push({ x, y: -1, width, type });
+  const traffic = TRAFFIC[type];
+  const centers = laneCenters(current.lanes, traffic.width);
+  const lane = centers[Math.floor(ctx.random() * centers.length)];
+  obstacles.push({ x: clamp(lane, 0, W - traffic.width), y: -1, type });
 }
 
 function crash(ctx) {
@@ -80,15 +97,15 @@ function crash(ctx) {
 
 function update(ctx) {
   if (over) return;
-  const config = stats();
+  const current = config();
   const held = ctx.ui?.held;
 
   const direction = (held?.has('arrowleft') || held?.has('a') ? -1 : 0)
     + (held?.has('arrowright') || held?.has('d') ? 1 : 0);
-  if (direction) playerX = clamp(playerX + direction * 0.55, 1, W - config.width - 1);
+  if (direction) playerX = clamp(playerX + direction * 0.7, 0, W - current.width);
 
-  if (held?.has('arrowup') || held?.has('w')) speed = Math.min(config.max, speed + config.accel);
-  if (held?.has('arrowdown') || held?.has('s')) speed = Math.max(0.35, speed - config.brake);
+  if (held?.has('arrowup') || held?.has('w')) speed = Math.min(current.max, speed + current.accel);
+  if (held?.has('arrowdown') || held?.has('s')) speed = Math.max(0.35, speed - current.brake);
 
   distance += speed * 0.12;
   spawnCounter += speed;
@@ -97,13 +114,14 @@ function update(ctx) {
     spawnObstacle(ctx);
   }
 
-  for (const obstacle of obstacles) obstacle.y += speed * 0.32;
+  for (const obstacle of obstacles) obstacle.y += speed * 0.4;
   obstacles = obstacles.filter((obstacle) => obstacle.y < H);
 
   for (const obstacle of obstacles) {
-    if (Math.floor(obstacle.y) === PLAYER_Y
-        && obstacle.x <= playerX + config.width - 1
-        && obstacle.x + obstacle.width - 1 >= playerX) {
+    const traffic = TRAFFIC[obstacle.type];
+    const row = Math.floor(obstacle.y);
+    if (row < PLAYER_Y - 2 || row > PLAYER_Y) continue;
+    if (obstacle.x <= playerX + current.width - 1 && obstacle.x + traffic.width - 1 >= playerX) {
       crash(ctx);
       return;
     }
@@ -112,9 +130,11 @@ function update(ctx) {
 }
 
 function draw() {
-  const config = stats();
+  const current = config();
   const dividers = [];
-  for (let i = 1; i < config.lanes; i += 1) dividers.push(Math.round((W - 1) * i / config.lanes));
+  for (let i = 1; i < current.lanes; i += 1) {
+    dividers.push(Math.round((W - 1) * i / current.lanes));
+  }
 
   const lines = [];
   for (let y = 0; y < H; y += 1) {
@@ -125,24 +145,26 @@ function draw() {
       if (x === 0 || x === W - 1) {
         char = '│';
         css = 'drive-divider';
-      } else if (dividers.includes(x) && y !== PLAYER_Y) {
+      } else if (dividers.includes(x) && y < PLAYER_Y - 2) {
         char = '┆';
         css = 'drive-divider';
       }
 
       for (const obstacle of obstacles) {
-        if (y === Math.floor(obstacle.y) && x >= obstacle.x && x < obstacle.x + obstacle.width) {
-          if (obstacle.type === 'car') { char = '█'; css = 'obs-car'; }
-          else if (obstacle.type === 'moto') { char = '▐'; css = 'obs-moto'; }
-          else { char = '☻'; css = 'obs-person'; }
+        if (y === Math.floor(obstacle.y) && x >= obstacle.x && x < obstacle.x + TRAFFIC[obstacle.type].width) {
+          char = TRAFFIC[obstacle.type].glyph[x - obstacle.x];
+          css = TRAFFIC[obstacle.type].css;
           break;
         }
       }
 
-      const left = Math.floor(playerX);
-      if (y === PLAYER_Y && x >= left && x < left + config.width) {
-        char = config.glyph;
-        css = 'drive-player';
+      const spriteRow = y - (PLAYER_Y - 2);
+      if (spriteRow >= 0 && spriteRow < current.sprite.length) {
+        const offset = x - Math.floor(playerX);
+        if (offset >= 0 && offset < current.width) {
+          char = current.sprite[spriteRow][offset] || ' ';
+          css = 'drive-player';
+        }
       }
 
       line += css ? `<span class="${css}">${char}</span>` : char;
@@ -154,18 +176,18 @@ function draw() {
 
 function steer(delta) {
   if (over) return;
-  playerX = clamp(playerX + delta, 1, W - stats().width - 1);
+  playerX = clamp(playerX + delta, 0, W - config().width);
 }
 
 function accelerate() {
   if (over) return;
-  speed = Math.min(stats().max, speed + stats().accel * 2);
+  speed = Math.min(config().max, speed + config().accel * 2);
   playBounce();
 }
 
 function brake() {
   if (over) return;
-  speed = Math.max(0.35, speed - stats().brake * 2);
+  speed = Math.max(0.35, speed - config().brake * 2);
 }
 
 const spec = {
