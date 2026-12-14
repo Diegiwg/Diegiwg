@@ -210,6 +210,13 @@ export default {
   aliases: ['bird'],
   run(ctx) {
     if (node) exit(ctx);
+    document.querySelector('.page')?.classList.add('terminal-focused');
+    const expand = document.getElementById('term-expand');
+    if (expand) {
+      expand.textContent = '[ min ]';
+      expand.title = ctx.messages.restoreTerminal;
+      expand.setAttribute('aria-label', ctx.messages.restoreTerminal);
+    }
     ctxRef = ctx;
     ctx.setMode('flappy', game);
     node = buildNode(ctx);
