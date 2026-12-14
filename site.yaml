@@ -8,8 +8,8 @@ site:
   window_title: root@diegiwg:~
   window_size: "80x24"
   description:
-    en: "diegiwg - developer, sysadmin, games and coffee. Hand-written in HTML and CSS, no JavaScript."
-    pt-BR: "diegiwg - dev, sysadmin, jogos e cafe. Feito em HTML e CSS puro, sem JavaScript."
+    en: "diegiwg - developer, sysadmin and coffee. Hand-written in HTML and CSS, no JavaScript."
+    pt-BR: "diegiwg - dev, sysadmin e café. Feito em HTML e CSS puro, sem JavaScript."
 
 languages:
   - code: en
@@ -33,23 +33,23 @@ hero:
     user: visitor@diegiwg
     path: "~"
     command: whoami
-    output: "diegiwg - developer, sysadmin, games and coffee."
+    output: "diegiwg - developer, sysadmin and coffee."
   pt-BR:
     user: visitante@diegiwg
     path: "~"
     command: whoami
-    output: "diegiwg - dev, sysadmin, jogos e café."
+    output: "diegiwg - dev, sysadmin e café."
 
 sections:
   - id: about
     type: text
     en:
       title: about
-      text: "Diego, known as diegiwg online. Developer and sysadmin into servers, automation and games."
+      text: "Diego, known as diegiwg online. Developer and sysadmin building servers, automation and small tools."
       hint: "My personal lab, hand-written in HTML and CSS."
     pt-BR:
       title: sobre
-      text: "Diego, diegiwg na internet. Dev e sysadmin que gosta de servidores, automação e jogos."
+      text: "Diego, diegiwg na internet. Dev e sysadmin que constrói servidores, automação e ferramentas."
       hint: "Meu laboratório pessoal, feito à mão em HTML e CSS."
 
   - id: contact
