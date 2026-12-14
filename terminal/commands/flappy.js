@@ -8,9 +8,9 @@ const W = 28;
 const H = 13;
 const BIRD_X = 6;
 const GAP = 4;
-const GRAVITY = 0.32;
-const FLAP = -4.6;
-const SPEED = 0.9;
+const GRAVITY = 0.09;
+const FLAP = -1.15;
+const SPEED = 0.55;
 
 let node = null;
 let boardNode = null;
@@ -243,7 +243,7 @@ export default {
       }
     };
     document.addEventListener('keydown', handler);
-    timer = setInterval(() => tick(ctx), 55);
+    timer = setInterval(() => tick(ctx), 60);
     document.getElementById('terminal-body')?.focus();
   },
   onInput,
