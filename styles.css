@@ -501,6 +501,7 @@ nav a.lang:focus-visible {
 .brick.b3 { color: var(--cyan); }
 .brick-paddle { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
 .brick-ball { color: var(--amber); text-shadow: 0 0 8px var(--amber); }
+.powerup { color: var(--pink); text-shadow: 0 0 8px var(--pink); }
 .game-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .game-dpad { display: none; }
 .game button {

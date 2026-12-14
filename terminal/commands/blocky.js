@@ -8,7 +8,9 @@ const BEST_KEY = 'diegiwg-blocky-best';
 const W = 32;
 const H = 18;
 const PADDLE_Y = H - 2;
-const PADDLE_W = 9;
+const BASE_PADDLE = 9;
+let paddleW = BASE_PADDLE;
+let powerups = [];
 
 let bricks = [];
 let levelRng = null;
@@ -36,13 +38,46 @@ function makeLevel(ctx) {
   if (!bricks.length) bricks.push({ x: 14, y: 2, row: 0, alive: true });
 }
 
-function resetBall() {
+function resetBall(ctx) {
   launched = false;
-  paddleX = Math.floor((W - PADDLE_W) / 2);
-  ballX = paddleX + PADDLE_W / 2;
+  paddleX = Math.floor((W - paddleW) / 2);
+  ballX = paddleX + paddleW / 2;
   ballY = PADDLE_Y - 1;
-  vx = (levelRng() > 0.5 ? 1 : -1) * (0.12 + levelRng() * 0.12);
-  vy = -(0.18 + level * 0.02);
+  const base = (0.16 + (level - 1) * 0.04) * (ctx.speed || 1);
+  vx = (levelRng() > 0.5 ? 1 : -1) * base * (0.6 + levelRng() * 0.5);
+  vy = -base;
+}
+
+function spawnPowerup(ctx, brick) {
+  if (levelRng() > 0.2) return;
+  const roll = levelRng();
+  const type = roll < 0.34 ? 'W' : (roll < 0.67 ? '♥' : 'S');
+  powerups.push({ x: brick.x + 1, y: brick.y, type, dead: false });
+}
+
+function updatePowerups(ctx) {
+  for (const item of powerups) {
+    item.y += 0.12;
+    const row = Math.floor(item.y);
+    const left = Math.floor(paddleX);
+    if (row === PADDLE_Y && item.x >= left && item.x < left + paddleW) {
+      if (item.type === 'W') {
+        paddleW = Math.min(13, paddleW + 2);
+        ctx.ui?.notice(ctx.messages.powerWide);
+      } else if (item.type === '♥') {
+        lives = Math.min(5, lives + 1);
+        ctx.ui?.notice(ctx.messages.powerLife);
+      } else {
+        vx *= 0.75;
+        vy *= 0.75;
+        ctx.ui?.notice(ctx.messages.powerSlow);
+      }
+      item.dead = true;
+      updateStatus(ctx);
+    }
+    if (item.y > H) item.dead = true;
+  }
+  powerups = powerups.filter((item) => !item.dead);
 }
 
 function updateStatus(ctx) {
@@ -54,19 +89,21 @@ function updateStatus(ctx) {
 
 function setup(ctx) {
   ctx.resetRandom();
+  paddleW = BASE_PADDLE;
+  powerups = [];
   score = 0;
   lives = 3;
   level = 1;
   over = false;
   try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch { best = 0; }
   makeLevel(ctx);
-  resetBall();
+  resetBall(ctx);
   updateStatus(ctx);
   ctx.ui?.notice(ctx.messages.blockyLaunch);
 }
 
 function movePaddle(delta) {
-  paddleX = Math.max(0, Math.min(W - PADDLE_W, paddleX + delta));
+  paddleX = Math.max(0, Math.min(W - paddleW, paddleX + delta));
 }
 
 function launch() {
@@ -80,7 +117,7 @@ function update(ctx) {
     + (held?.has('arrowright') || held?.has('d') ? 1 : 0);
   if (direction) movePaddle(direction * 0.6);
   if (!launched) {
-    ballX = paddleX + PADDLE_W / 2;
+    ballX = paddleX + paddleW / 2;
     ballY = PADDLE_Y - 1;
     return;
   }
@@ -93,13 +130,15 @@ function update(ctx) {
   if (ballY <= 0) { ballY = 0; vy = Math.abs(vy); playBounce(); }
 
   if (vy > 0 && ballY >= PADDLE_Y - 1 && ballY <= PADDLE_Y
-      && ballX >= paddleX && ballX <= paddleX + PADDLE_W) {
+      && ballX >= paddleX && ballX <= paddleX + paddleW) {
     ballY = PADDLE_Y - 1;
     vy = -Math.abs(vy);
-    const hit = (ballX - (paddleX + PADDLE_W / 2)) / (PADDLE_W / 2);
+    const hit = (ballX - (paddleX + paddleW / 2)) / (paddleW / 2);
     vx = Math.max(-0.6, Math.min(0.6, hit * 0.6));
     playBounce();
   }
+
+  updatePowerups(ctx);
 
   const bx = Math.floor(ballX);
   const by = Math.floor(ballY);
@@ -110,6 +149,7 @@ function update(ctx) {
       score += 10 * level;
       vy = -vy;
       playBrick();
+      spawnPowerup(ctx, brick);
       if (score > best) {
         best = score;
         try { localStorage.setItem(BEST_KEY, String(best)); } catch { /* private mode */ }
@@ -119,7 +159,7 @@ function update(ctx) {
         level += 1;
         playLevel();
         makeLevel(ctx);
-        resetBall();
+        resetBall(ctx);
         updateStatus(ctx);
         ctx.ui?.notice(fill(ctx.messages.blockyLevel, { n: level }), 3000);
       }
@@ -135,7 +175,7 @@ function update(ctx) {
       over = true;
       ctx.ui?.notice(fill(ctx.messages.blockyOver, { score }), 5000);
     } else {
-      resetBall();
+      resetBall(ctx);
       ctx.ui?.notice(ctx.messages.blockyLaunch, 2000);
     }
   }
@@ -156,8 +196,16 @@ function draw() {
           break;
         }
       }
+      for (const item of powerups) {
+        if (y === Math.floor(item.y) && x === item.x) {
+          char = item.type;
+          css = 'powerup';
+          break;
+        }
+      }
+
       const left = Math.floor(paddleX);
-      if (y === PADDLE_Y && x >= left && x < left + PADDLE_W) {
+      if (y === PADDLE_Y && x >= left && x < left + paddleW) {
         char = '═';
         css = 'brick-paddle';
       }
@@ -199,6 +247,17 @@ export default {
   key: 'blocky',
   aliases: ['breakout', 'arkanoid'],
   run(ctx) {
+    for (let i = 0; i < ctx.args.length; i += 1) {
+      if (ctx.args[i] === '--speed') {
+        const value = Number(ctx.args[i + 1]);
+        if (!Number.isFinite(value) || value < 0.5 || value > 3) {
+          ctx.print(ctx.messages.speedInvalid);
+          return;
+        }
+        ctx.speed = Math.round(value * 10) / 10;
+        i += 1;
+      }
+    }
     startGame(ctx, spec);
   },
 };

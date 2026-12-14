@@ -42,6 +42,7 @@ const ctx = {
   historyIndex: 0,
   rng: mulberry32(initialSeed),
   seed: initialSeed,
+  speed: 1,
 
   random() {
     return this.rng();
