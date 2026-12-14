@@ -1,7 +1,8 @@
-// 2048 - ASCII board, dynamic size (--board 9x9) and string seeds (--seed text).
+// 2048 - ASCII board, now implemented as engine callbacks.
 
-import { fill, escapeHTML, mulberry32, seedFromString, showNotice } from '../util.js';
-import { playMove, playMerge, playWin, playOver, toggleMute, isMuted } from '../audio.js';
+import { fill, mulberry32, seedFromString } from '../util.js';
+import { startGame } from '../engine.js';
+import { playMove, playMerge, playWin, playOver } from '../audio.js';
 
 const BEST_KEY = 'diegiwg-2048-best';
 
@@ -10,14 +11,17 @@ let cols = 4;
 let board = [];
 let score = 0;
 let best = 0;
-let node = null;
-let handler = null;
 let won = false;
 let over = false;
-let ctxRef = null;
+let options = { rows: 4, cols: 4 };
 
 function bestKey() {
   return `${BEST_KEY}-${rows}x${cols}`;
+}
+
+function updateScore(ctx) {
+  if (ctx.ui?.score) ctx.ui.score.textContent = `${ctx.messages.score}: ${score}`;
+  if (ctx.ui?.best) ctx.ui.best.textContent = `${ctx.messages.best}: ${best}`;
 }
 
 function spawn(ctx) {
@@ -28,6 +32,26 @@ function spawn(ctx) {
   if (!empty.length) return;
   const [r, c] = empty[Math.floor(ctx.random() * empty.length)];
   board[r][c] = ctx.random() < 0.9 ? 2 : 4;
+}
+
+function setup(ctx) {
+  ctx.resetRandom();
+  rows = options.rows;
+  cols = options.cols;
+  board = Array.from({ length: rows }, () => Array(cols).fill(0));
+  score = 0;
+  won = false;
+  over = false;
+  try { best = Number(localStorage.getItem(bestKey())) || 0; } catch { best = 0; }
+  const boardNode = ctx.ui?.board;
+  if (boardNode) {
+    boardNode.classList.toggle('board-wide', cols > 6 && cols <= 12);
+    boardNode.classList.toggle('board-huge', cols > 12 && cols <= 20);
+    boardNode.classList.toggle('board-massive', cols > 20);
+  }
+  spawn(ctx);
+  spawn(ctx);
+  updateScore(ctx);
 }
 
 function lineIndices(dir, index) {
@@ -91,21 +115,21 @@ function move(ctx, dir) {
     try { localStorage.setItem(bestKey(), String(best)); } catch { /* private mode */ }
   }
   spawn(ctx);
-  render();
+  updateScore(ctx);
 
   if (!won && board.some((row) => row.includes(2048))) {
     won = true;
     playWin();
-    showNotice(ctx.messages.win2048, 4000);
+    ctx.ui?.notice(ctx.messages.win2048, 4000);
   }
   if (!canMove()) {
     over = true;
     playOver();
-    showNotice(fill(ctx.messages.over2048, { score }), 4000);
+    ctx.ui?.notice(fill(ctx.messages.over2048, { score }), 4000);
   }
 }
 
-function renderBoard() {
+function draw() {
   const segment = '─'.repeat(4);
   const top = `┌${Array(cols).fill(segment).join('┬')}┐`;
   const middle = `├${Array(cols).fill(segment).join('┼')}┤`;
@@ -125,102 +149,26 @@ function renderBoard() {
   return lines.join('\n');
 }
 
-function render() {
-  if (!node) return;
-  const boardNode = node.querySelector('.game-board');
-  if (boardNode) {
-    boardNode.innerHTML = renderBoard();
-    boardNode.classList.toggle('board-wide', cols > 6 && cols <= 12);
-    boardNode.classList.toggle('board-huge', cols > 12 && cols <= 20);
-    boardNode.classList.toggle('board-massive', cols > 20);
-  }
-  const scoreNode = node.querySelector('.game-score');
-  if (scoreNode) scoreNode.textContent = `${ctxRef.messages.score}: ${score}`;
-  const bestNode = node.querySelector('.game-best');
-  if (bestNode) bestNode.textContent = `${ctxRef.messages.best}: ${best}`;
-}
-
-function newGame(ctx, options = {}) {
-  ctxRef = ctx;
-  rows = options.rows || rows;
-  cols = options.cols || cols;
-  ctx.resetRandom();
-  board = Array.from({ length: rows }, () => Array(cols).fill(0));
-  score = 0;
-  won = false;
-  over = false;
-  try { best = Number(localStorage.getItem(bestKey())) || 0; } catch { best = 0; }
-  spawn(ctx);
-  spawn(ctx);
-  render();
-}
-
-function toggleSound(ctx) {
-  const muted = toggleMute();
-  const label = muted ? ctx.messages.soundOff : ctx.messages.soundOn;
-  const button = node?.querySelector('.sound-toggle');
-  if (button) button.textContent = label;
-  showNotice(label);
-}
-
-function buildNode(ctx) {
-  const el = document.createElement('div');
-  el.className = 'game';
-  el.innerHTML = `
-    <div class="game-head">
-      <span class="game-title">2048</span>
-      <span class="game-score"></span>
-      <span class="game-best"></span>
-    </div>
-    <p class="line out">${escapeHTML(ctx.messages.gameKeys2048)}</p>
-    <pre class="game-board" aria-label="2048 board"></pre>
-    <div class="game-controls">
-      <button type="button" data-action="new">${escapeHTML(ctx.messages.newGame)}</button>
-      <button type="button" data-action="exit">${escapeHTML(ctx.messages.exitGame)}</button>
-      <button type="button" data-action="sound" class="sound-toggle">${escapeHTML(isMuted() ? ctx.messages.soundOff : ctx.messages.soundOn)}</button>
-    </div>
-    <p class="game-notice" aria-live="polite"></p>
-    <div class="game-dpad">
-      <button type="button" data-dir="up">↑</button>
-      <button type="button" data-dir="left">←</button>
-      <button type="button" data-dir="down">↓</button>
-      <button type="button" data-dir="right">→</button>
-    </div>`;
-
-  el.addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button.dataset.action === 'new') newGame(ctxRef);
-    if (button.dataset.action === 'exit') exit(ctxRef);
-    if (button.dataset.action === 'sound') toggleSound(ctxRef);
-    if (button.dataset.dir) move(ctxRef, button.dataset.dir);
-    document.getElementById('terminal-body')?.focus();
-  });
-  return el;
-}
-
-function exit(ctx) {
-  if (handler) {
-    document.removeEventListener('keydown', handler);
-    handler = null;
-  }
-  if (node) {
-    node.remove();
-    node = null;
-  }
-  ctx.leaveGame();
-}
-
-function onInput(ctx, value) {
-  const key = value.toLowerCase();
-  if (key === 'new' || key === 'r') {
-    newGame(ctx);
-    return;
-  }
-  ctx.print(ctx.messages.gameKeys2048);
-}
-
-const game = { onInput, exit };
+const spec = {
+  name: '2048',
+  title: '2048',
+  instructions: (ctx) => ctx.messages.gameKeys2048,
+  setup,
+  draw,
+  onKey(ctx, key) {
+    const dirs = {
+      ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+      a: 'left', d: 'right', w: 'up', s: 'down',
+    };
+    const dir = dirs[key];
+    if (!dir) return false;
+    move(ctx, dir);
+    return true;
+  },
+  actions: [
+    { id: 'new', label: (ctx) => ctx.messages.newGame, run: (ctx) => setup(ctx) },
+  ],
+};
 
 export default {
   name: '2048',
@@ -231,9 +179,8 @@ export default {
       ctx.print(ctx.messages.gameHelp, 'line out ascii-out');
       return;
     }
-    if (node) exit(ctx);
 
-    const options = { rows: 4, cols: 4 };
+    options = { rows: 4, cols: 4 };
     for (let i = 0; i < ctx.args.length; i += 1) {
       const arg = ctx.args[i];
       if (arg === '--board') {
@@ -253,58 +200,6 @@ export default {
       }
     }
 
-    if (options.rows > 6 || options.cols > 6) {
-      document.querySelector('.page')?.classList.add('terminal-focused');
-      const button = document.getElementById('term-expand');
-      if (button) {
-        button.textContent = '[ min ]';
-        button.title = ctx.messages.restoreTerminal;
-        button.setAttribute('aria-label', ctx.messages.restoreTerminal);
-      }
-    }
-
-    ctx.setMode('2048', game);
-    newGame(ctx, options);
-    node = buildNode(ctx);
-    ctx.printHTML(node);
-
-    handler = (event) => {
-      if (ctx.mode !== '2048') return;
-      const dirs = {
-        ArrowLeft: 'left',
-        ArrowRight: 'right',
-        ArrowUp: 'up',
-        ArrowDown: 'down',
-        a: 'left',
-        d: 'right',
-        w: 'up',
-        s: 'down',
-      };
-      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-      if (key === 'r') {
-        event.preventDefault();
-        newGame(ctx);
-        return;
-      }
-      if (key === 'm') {
-        event.preventDefault();
-        toggleSound(ctx);
-        return;
-      }
-      if (key === 'Escape' || key === 'q') {
-        event.preventDefault();
-        exit(ctx);
-        return;
-      }
-      const dir = dirs[key];
-      if (!dir) return;
-      event.preventDefault();
-      move(ctx, dir);
-    };
-    document.addEventListener('keydown', handler);
-    render();
-    document.getElementById('terminal-body')?.focus();
+    startGame(ctx, spec);
   },
-  onInput,
-  exit,
 };
