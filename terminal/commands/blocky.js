@@ -41,8 +41,8 @@ function resetBall() {
   paddleX = Math.floor((W - PADDLE_W) / 2);
   ballX = paddleX + PADDLE_W / 2;
   ballY = PADDLE_Y - 1;
-  vx = (levelRng() > 0.5 ? 1 : -1) * (0.18 + levelRng() * 0.16);
-  vy = -(0.28 + level * 0.03);
+  vx = (levelRng() > 0.5 ? 1 : -1) * (0.12 + levelRng() * 0.12);
+  vy = -(0.18 + level * 0.02);
 }
 
 function updateStatus(ctx) {
@@ -97,7 +97,7 @@ function update(ctx) {
     ballY = PADDLE_Y - 1;
     vy = -Math.abs(vy);
     const hit = (ballX - (paddleX + PADDLE_W / 2)) / (PADDLE_W / 2);
-    vx = Math.max(-0.7, Math.min(0.7, hit * 0.7));
+    vx = Math.max(-0.6, Math.min(0.6, hit * 0.6));
     playBounce();
   }
 
@@ -177,7 +177,7 @@ const spec = {
   name: 'blocky',
   title: 'BLOCKY',
   instructions: (ctx) => ctx.messages.gameKeysBlocky,
-  fps: 25,
+  fps: 22,
   setup,
   update,
   draw,
