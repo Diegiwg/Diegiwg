@@ -100,15 +100,16 @@ function draw() {
     let line = '';
     for (let x = 0; x < W; x += 1) {
       let char = ' ';
-      if (y === 0) char = '─';
-      else if (y === H - 1) char = '░';
+      if (y === H - 1) char = '░';
       for (const pipe of pipes) {
         const left = Math.floor(pipe.x);
-        if (x >= left && x <= left + 2 && (y < pipe.gapTop || y >= pipe.gapTop + GAP)) char = '█';
+        if (x < left || x > left + 2 || y >= H - 1) continue;
+        if (y < pipe.gapTop) char = y === pipe.gapTop - 1 ? '▄' : '█';
+        else if (y >= pipe.gapTop + GAP) char = y === pipe.gapTop + GAP ? '▀' : '█';
       }
       if (x === BIRD_X && y === Math.round(birdY)) char = '@';
       if (char === '@') line += '<span class="fly-bird">@</span>';
-      else if (char === '█') line += '<span class="fly-pipe">█</span>';
+      else if (char === '█' || char === '▄' || char === '▀') line += `<span class="fly-pipe">${char}</span>`;
       else if (char === '░') line += '<span class="fly-ground">░</span>';
       else line += char;
     }
