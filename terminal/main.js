@@ -161,5 +161,4 @@ if (expand && page) {
 }
 
 ctx.print(t.ready);
-ctx.print(t.hint);
 ctx.focus();
