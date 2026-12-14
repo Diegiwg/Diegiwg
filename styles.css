@@ -401,8 +401,8 @@ nav a.lang:focus-visible {
 .game-board {
   margin: 8px 0 0;
   color: var(--green);
-  font-size: clamp(10px, 2.6vw, 14px);
-  line-height: 1.1;
+  font-size: clamp(9px, 2.2vw, 12px);
+  line-height: 1.05;
   white-space: pre;
   text-shadow: 0 0 8px rgba(0, 255, 163, .25);
 }

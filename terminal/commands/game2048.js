@@ -191,6 +191,7 @@ export default {
   aliases: ['game'],
   run(ctx) {
     if (node) exit(ctx);
+    ctx.clear();
     ctxRef = ctx;
     newGame(ctx);
     node = buildNode(ctx);
