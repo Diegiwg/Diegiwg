@@ -1,0 +1,106 @@
+# Single source of truth for the site.
+# Edit this file, run `python3 build.py`, and publish the generated HTML.
+# No JavaScript is used by the generated site.
+
+site:
+  title: diegiwg.is-a.dev
+  owner: diegiwg
+  window_title: root@diegiwg:~
+  window_size: "80x24"
+  description:
+    en: "diegiwg - developer, sysadmin, games and coffee. Hand-written in HTML and CSS, no JavaScript."
+    pt-BR: "diegiwg - dev, sysadmin, jogos e cafe. Feito em HTML e CSS puro, sem JavaScript."
+
+languages:
+  - code: en
+    label: EN
+    html_lang: en
+    output: index.html
+  - code: pt-BR
+    label: PT
+    html_lang: pt-BR
+    output: pt-br/index.html
+
+hero:
+  banner: |-
+    ██████╗ ██╗███████╗ ██████╗██╗██╗    ██╗ ██████╗
+    ██╔══██╗██║██╔════╝██╔════╝██║██║    ██║██╔════╝
+    ██║  ██║██║█████╗  ██║  ███╗██║██║ █╗ ██║██║  ███╗
+    ██║  ██║██║██╔══╝  ██║   ██║██║██║███╗██║██║   ██║
+    ██████╔╝██║███████╗╚██████╔╝██║╚███╔███╔╝╚██████╔╝
+    ╚═════╝ ╚═╝╚══════╝ ╚═════╝ ╚═╝ ╚══╝╚══╝  ╚═════╝
+  en:
+    user: visitor@diegiwg
+    path: "~"
+    command: whoami
+    output: "diegiwg - developer, sysadmin, games and coffee."
+  pt-BR:
+    user: visitante@diegiwg
+    path: "~"
+    command: whoami
+    output: "diegiwg - dev, sysadmin, jogos e café."
+
+sections:
+  - id: about
+    type: text
+    en:
+      title: about
+      text: "Diego, known as diegiwg online. Developer and sysadmin into servers, automation and games."
+      hint: "My personal lab, hand-written in HTML and CSS."
+    pt-BR:
+      title: sobre
+      text: "Diego, diegiwg na internet. Dev e sysadmin que gosta de servidores, automação e jogos."
+      hint: "Meu laboratório pessoal, feito à mão em HTML e CSS."
+
+  - id: contact
+    type: links
+    en:
+      title: contact
+      links:
+        - label: github
+          note: code
+          url: https://github.com/Diegiwg
+        - label: gitlab
+          note: code
+          url: https://gitlab.com/Diegiwg
+        - label: linkedin
+          note: profile
+          url: https://linkedin.com/in/diego-silva-queiroz
+        - label: email
+          note: prof.diegoqueiroz@gmail.com
+          url: mailto:prof.diegoqueiroz@gmail.com
+        - label: discord
+          note: "Diegiwg#6476"
+          url: https://discord.com/users/202777693522100226
+        - label: whatsapp
+          note: "+55 (75) 98896-6013"
+          url: https://wa.me/5575988966013
+    pt-BR:
+      title: contato
+      links:
+        - label: github
+          note: codigo
+          url: https://github.com/Diegiwg
+        - label: gitlab
+          note: codigo
+          url: https://gitlab.com/Diegiwg
+        - label: linkedin
+          note: perfil
+          url: https://linkedin.com/in/diego-silva-queiroz
+        - label: email
+          note: prof.diegoqueiroz@gmail.com
+          url: mailto:prof.diegoqueiroz@gmail.com
+        - label: discord
+          note: "Diegiwg#6476"
+          url: https://discord.com/users/202777693522100226
+        - label: whatsapp
+          note: "+55 (75) 98896-6013"
+          url: https://wa.me/5575988966013
+
+footer:
+  en:
+    left: "© 2026 diegiwg"
+    badges: [html, css, no js]
+  pt-BR:
+    left: "© 2026 diegiwg"
+    badges: [html, css, sem js]
