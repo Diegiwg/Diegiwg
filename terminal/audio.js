@@ -40,6 +40,12 @@ export function playOver() { tone(160, 0.3, 'sawtooth', 0.04); }
 export function playFlap() { tone(620, 0.045, 'triangle', 0.025); }
 export function playScore() { tone(900, 0.07, 'square', 0.03); }
 export function playHit() { tone(110, 0.28, 'sawtooth', 0.045); }
+export function playBounce() { tone(260, 0.04, 'square', 0.02); }
+export function playBrick() { tone(560, 0.05, 'square', 0.028); }
+export function playLevel() {
+  tone(520, 0.1, 'triangle', 0.04);
+  setTimeout(() => tone(780, 0.14, 'triangle', 0.04), 100);
+}
 
 export function toggleMute() {
   muted = !muted;

@@ -493,6 +493,14 @@ nav a.lang:focus-visible {
 .fly-bird { color: var(--amber); text-shadow: 0 0 8px var(--amber); }
 .fly-pipe { color: var(--green); }
 .fly-ground { color: var(--muted); }
+
+.game-blocky .game-board { line-height: 1; letter-spacing: 0; }
+.brick.b0 { color: var(--pink); }
+.brick.b1 { color: var(--amber); }
+.brick.b2 { color: var(--green); }
+.brick.b3 { color: var(--cyan); }
+.brick-paddle { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+.brick-ball { color: var(--amber); text-shadow: 0 0 8px var(--amber); }
 .game-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .game-dpad { display: none; }
 .game button {
