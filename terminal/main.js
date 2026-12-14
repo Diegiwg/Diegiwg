@@ -146,6 +146,20 @@ body.addEventListener('click', (event) => {
   ctx.focus();
 });
 
+const expand = document.getElementById('term-expand');
+const page = document.querySelector('.page');
+if (expand && page) {
+  expand.addEventListener('click', () => {
+    const focused = page.classList.toggle('terminal-focused');
+    expand.textContent = focused ? '[ min ]' : '[ max ]';
+    const label = focused ? m.restoreTerminal : m.expandTerminal;
+    expand.setAttribute('aria-label', label);
+    expand.title = label;
+    ctx.scroll();
+    ctx.focus();
+  });
+}
+
 ctx.print(t.ready);
 ctx.print(t.hint);
 ctx.focus();

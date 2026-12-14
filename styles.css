@@ -140,6 +140,23 @@ nav a.lang:focus-visible {
 
 .window-bar-right { margin-left: auto; }
 
+.window-expand {
+  appearance: none;
+  -webkit-appearance: none;
+  margin-left: 8px;
+  padding: 0 4px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.window-expand:hover,
+.window-expand:focus-visible { color: var(--green); outline: none; }
+
 .window-dots { display: inline-flex; gap: 4px; flex: none; }
 
 .window-dots i {
@@ -364,11 +381,40 @@ nav a.lang:focus-visible {
   .topbar { justify-content: flex-start; }
   nav { width: 100%; }
   nav a { padding: 3px 6px; font-size: 12px; }
-  .window-bar-right { display: none; }
+  .window-size { display: none; }
   .window { box-shadow: 4px 4px 0 rgba(0, 0, 0, .8); }
   .links a { flex-direction: column; }
   .window-body { min-height: clamp(240px, 34vh, 320px); }
 }
+
+/* maximized terminal: header, side padding and footer stay in place */
+.page.terminal-focused {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page.terminal-focused .topbar,
+.page.terminal-focused .footer { flex: none; }
+
+.page.terminal-focused .grid { display: none; }
+
+.page.terminal-focused main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page.terminal-focused .window {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page.terminal-focused .window-body { flex: 1; min-height: 0; }
 
 /* --- interactive terminal --- */
 #terminal-body { scrollbar-width: none; }
@@ -424,6 +470,10 @@ nav a.lang:focus-visible {
 .game button:hover, .game button:focus-visible { color: var(--green); border-color: var(--green); outline: none; }
 
 @media (max-width: 720px) {
+  .window-bar { font-size: 11px; }
+  .window-body { padding: 14px 12px; }
+  .term-input { font-size: 16px; }
+  .game-board { font-size: clamp(8px, 2.6vw, 11px); }
   .game-dpad {
     display: grid;
     grid-template-columns: repeat(3, 38px);
