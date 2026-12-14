@@ -45,12 +45,12 @@ sections:
     type: text
     en:
       title: about
-      text: "Diego Queiroz, known online as diegiwg. Developer and sysadmin building servers, automation and small tools."
+      text: "Diego Queiroz, known online as diegiwg. Developer and sysadmin working on servers, automation and developer tools. Maintainer of Devopness, mycro-db and other open-source projects. Linux, Go, Python and self-hosting are my daily drivers."
       hint: "Find me on GitHub, GitLab and LinkedIn. Personal lab, hand-written in HTML and CSS."
       note: "Generated with AI assistance."
     pt-BR:
       title: sobre
-      text: "Diego Queiroz, conhecido online como diegiwg. Dev e sysadmin que constrói servidores, automação e ferramentas."
+      text: "Diego Queiroz, conhecido online como diegiwg. Dev e sysadmin trabalhando com servidores, automação e ferramentas para desenvolvedores. Mantenedor do Devopness, mycro-db e outros projetos open-source. Linux, Go, Python e self-hosting são meu dia a dia."
       hint: "Me ache no GitHub, GitLab e LinkedIn. Laboratório pessoal, feito à mão em HTML e CSS."
       note: "Gerado com ajuda de IA."
 
