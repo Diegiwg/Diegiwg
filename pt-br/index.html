@@ -37,7 +37,7 @@
           <span>root@diegiwg:~</span>
           <span class="window-bar-right">80x24</span>
         </div>
-        <div class="window-body">
+        <div class="window-body" id="terminal-body">
           <pre class="ascii-logo" aria-hidden="true">██████╗ ██╗███████╗ ██████╗██╗██╗    ██╗ ██████╗
 ██╔══██╗██║██╔════╝██╔════╝██║██║    ██║██╔════╝
 ██║  ██║██║█████╗  ██║  ███╗██║██║ █╗ ██║██║  ███╗
@@ -45,9 +45,15 @@
 ██████╔╝██║███████╗╚██████╔╝██║╚███╔███╔╝╚██████╔╝
 ╚═════╝ ╚═╝╚══════╝ ╚═════╝ ╚═╝ ╚══╝╚══╝  ╚═════╝</pre>
 
-          <p class="line"><span class="user">visitante@diegiwg</span>:<span class="path">~</span>$ whoami</p>
-          <p class="line out">diegiwg - dev, sysadmin e café.</p>
-          <p class="line"><span class="user">visitante@diegiwg</span>:<span class="path">~</span>$ <span class="cursor">_</span></p>
+          <div id="term-output" aria-live="polite">
+            <p class="line"><span class="user">visitante@diegiwg</span>:<span class="path">~</span>$ whoami</p>
+            <p class="line out">diegiwg - dev, sysadmin e café.</p>
+          </div>
+
+          <form class="term-input-line" id="term-form" autocomplete="off">
+            <label class="line prompt-label" for="term-input"><span class="user">visitante@diegiwg</span>:<span class="path">~</span>$</label>
+            <input class="term-input" id="term-input" name="command" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal command">
+          </form>
         </div>
       </section>
 
@@ -74,8 +80,11 @@
 
     <footer class="footer">
       <p>© 2026 diegiwg</p>
-      <p class="badges"><span>[ html ]</span> <span>[ css ]</span> <span>[ sem js ]</span></p>
+      <p class="badges"><span>[ html ]</span> <span>[ css ]</span> <span>[ js ]</span> <span>[ pixel art ]</span></p>
     </footer>
   </div>
+
+  <script id="terminal-data" type="application/json">{"strings": {"hint": "Digite help para ver os comandos.", "ready": "Terminal interativo pronto.", "commands": {"help": "lista os comandos", "whoami": "com quem você está falando", "about": "mostra o texto sobre mim", "contact": "mostra os canais de contato", "ls": "lista arquivos virtuais", "cat": "lê um arquivo: cat \u003carquivo\u003e", "clear": "limpa a tela", "date": "mostra data e hora", "games": "lista os jogos", "2048": "joga 2048 no terminal", "guess": "adivinha um número de 1 a 100", "exit": "sai do jogo atual", "lang": "troca para o outro idioma"}, "files": {"about.txt": "Diego Queiroz, conhecido online como diegiwg. Dev e sysadmin de servidores, automação e open source.", "links.txt": "GitHub: github.com/Diegiwg - GitLab: gitlab.com/Diegiwg - LinkedIn: linkedin.com/in/diego-silva-queiroz"}, "messages": {"unknown": "comando não encontrado: {cmd}. Digite help.", "whoami": "diegiwg - Diego Queiroz. Dev e sysadmin.", "backToShell": "De volta ao shell.", "guessStart": "Adivinhe um número entre 1 e 100. Digite um número ou exit.", "guessHigh": "Muito alto. Tente de novo.", "guessLow": "Muito baixo. Tente de novo.", "guessWin": "Acertou! {n} tentativas.", "guessInvalid": "Digite um número de 1 a 100.", "score": "Pontos", "best": "Recorde", "newGame": "Novo jogo", "exitGame": "Sair", "arrows": "Use as setas do teclado ou os botões abaixo.", "win2048": "2048 alcançado! Continue jogando ou comece de novo.", "over2048": "Fim de jogo. Pontos: {score}. Digite 2048 para jogar de novo."}}, "owner": "diegiwg", "prompt": {"user": "visitante@diegiwg", "path": "~"}, "lang": "pt-BR"}</script>
+  <script type="module" src="../terminal/main.js"></script>
 </body>
 </html>

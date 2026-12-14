@@ -102,7 +102,81 @@ sections:
 footer:
   en:
     left: "© 2026 diegiwg"
-    badges: [html, css, no js]
+    badges: [html, css, js, pixel art]
   pt-BR:
     left: "© 2026 diegiwg"
-    badges: [html, css, sem js]
+    badges: [html, css, js, pixel art]
+
+terminal:
+  en:
+    hint: "Type help to see commands."
+    ready: "Interactive terminal ready."
+    commands:
+      help: "list available commands"
+      whoami: "who you are talking to"
+      about: "print the about text"
+      contact: "print contact channels"
+      ls: "list virtual files"
+      cat: "read a virtual file: cat <file>"
+      clear: "clear the screen"
+      date: "show date and time"
+      games: "list games"
+      "2048": "play 2048 in the terminal"
+      guess: "guess a number from 1 to 100"
+      exit: "leave the current game"
+      lang: "switch to the other language"
+    files:
+      about.txt: "Diego Queiroz, known online as diegiwg. Developer and sysadmin into servers, automation and open source."
+      links.txt: "GitHub: github.com/Diegiwg - GitLab: gitlab.com/Diegiwg - LinkedIn: linkedin.com/in/diego-silva-queiroz"
+    messages:
+      unknown: "command not found: {cmd}. Type help."
+      whoami: "diegiwg - Diego Queiroz. Developer and sysadmin."
+      backToShell: "Back to shell."
+      guessStart: "Guess a number between 1 and 100. Type a number or exit."
+      guessHigh: "Too high. Try again."
+      guessLow: "Too low. Try again."
+      guessWin: "Correct! {n} tries."
+      guessInvalid: "Type a number from 1 to 100."
+      score: "Score"
+      best: "Best"
+      newGame: "New game"
+      exitGame: "Exit"
+      arrows: "Use arrow keys or the buttons below."
+      win2048: "2048 reached! Keep playing or start a new game."
+      over2048: "Game over. Score: {score}. Type 2048 to play again."
+  pt-BR:
+    hint: "Digite help para ver os comandos."
+    ready: "Terminal interativo pronto."
+    commands:
+      help: "lista os comandos"
+      whoami: "com quem você está falando"
+      about: "mostra o texto sobre mim"
+      contact: "mostra os canais de contato"
+      ls: "lista arquivos virtuais"
+      cat: "lê um arquivo: cat <arquivo>"
+      clear: "limpa a tela"
+      date: "mostra data e hora"
+      games: "lista os jogos"
+      "2048": "joga 2048 no terminal"
+      guess: "adivinha um número de 1 a 100"
+      exit: "sai do jogo atual"
+      lang: "troca para o outro idioma"
+    files:
+      about.txt: "Diego Queiroz, conhecido online como diegiwg. Dev e sysadmin de servidores, automação e open source."
+      links.txt: "GitHub: github.com/Diegiwg - GitLab: gitlab.com/Diegiwg - LinkedIn: linkedin.com/in/diego-silva-queiroz"
+    messages:
+      unknown: "comando não encontrado: {cmd}. Digite help."
+      whoami: "diegiwg - Diego Queiroz. Dev e sysadmin."
+      backToShell: "De volta ao shell."
+      guessStart: "Adivinhe um número entre 1 e 100. Digite um número ou exit."
+      guessHigh: "Muito alto. Tente de novo."
+      guessLow: "Muito baixo. Tente de novo."
+      guessWin: "Acertou! {n} tentativas."
+      guessInvalid: "Digite um número de 1 a 100."
+      score: "Pontos"
+      best: "Recorde"
+      newGame: "Novo jogo"
+      exitGame: "Sair"
+      arrows: "Use as setas do teclado ou os botões abaixo."
+      win2048: "2048 alcançado! Continue jogando ou comece de novo."
+      over2048: "Fim de jogo. Pontos: {score}. Digite 2048 para jogar de novo."
