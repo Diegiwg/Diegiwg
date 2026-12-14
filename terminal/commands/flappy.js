@@ -8,10 +8,10 @@ const BEST_KEY = 'diegiwg-flappy-best';
 const W = 28;
 const H = 13;
 const BIRD_X = 6;
-const GAP = 4;
-const GRAVITY = 0.09;
-const FLAP = -1.15;
-const SPEED = 0.55;
+const GAP = 6;
+const GRAVITY = 0.05;
+const FLAP = -0.62;
+const SPEED = 0.42;
 
 let stateCtx = null;
 let birdY = 6;
@@ -40,8 +40,8 @@ function setup(ctx) {
   score = 0;
   over = false;
   try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch { best = 0; }
-  addPipe(W + 2);
-  addPipe(W + 14);
+  addPipe(W + 4);
+  addPipe(W + 18);
   updateScore();
 }
 
@@ -87,7 +87,7 @@ function update(ctx) {
   }
   for (const pipe of pipes) {
     const left = Math.floor(pipe.x);
-    if (BIRD_X >= left && BIRD_X <= left + 2 && (row < pipe.gapTop || row >= pipe.gapTop + GAP)) {
+    if (BIRD_X >= left && BIRD_X <= left + 1 && (row < pipe.gapTop || row >= pipe.gapTop + GAP)) {
       crash(ctx);
       return;
     }
