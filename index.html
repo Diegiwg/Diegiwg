@@ -37,18 +37,15 @@
           <span>root@diegiwg:~</span>
           <span class="window-bar-right"><span class="window-size">80x24</span> <button class="window-expand" id="term-expand" type="button" aria-label="Maximize terminal" title="Maximize terminal">[ max ]</button></span>
         </div>
-        <div class="window-body" id="terminal-body">
-          <pre class="ascii-logo" aria-hidden="true">██████╗ ██╗███████╗ ██████╗██╗██╗    ██╗ ██████╗
+        <div class="window-body" id="terminal-body" tabindex="-1">
+          <pre class="ascii-logo" id="term-banner" aria-hidden="true">██████╗ ██╗███████╗ ██████╗██╗██╗    ██╗ ██████╗
 ██╔══██╗██║██╔════╝██╔════╝██║██║    ██║██╔════╝
 ██║  ██║██║█████╗  ██║  ███╗██║██║ █╗ ██║██║  ███╗
 ██║  ██║██║██╔══╝  ██║   ██║██║██║███╗██║██║   ██║
 ██████╔╝██║███████╗╚██████╔╝██║╚███╔███╔╝╚██████╔╝
 ╚═════╝ ╚═╝╚══════╝ ╚═════╝ ╚═╝ ╚══╝╚══╝  ╚═════╝</pre>
 
-          <div id="term-output" aria-live="polite">
-            <p class="line"><span class="user">visitor@diegiwg</span>:<span class="path">~</span>$ whoami</p>
-            <p class="line out">diegiwg - developer, sysadmin and coffee.</p>
-          </div>
+          <div id="term-output" aria-live="polite"></div>
 
           <form class="term-input-line" id="term-form" autocomplete="off">
             <label class="line prompt-label" for="term-input"><span class="user">visitor@diegiwg</span>:<span class="path">~</span>$</label>
@@ -62,7 +59,6 @@
           <h2><span class="prompt">#</span> about</h2>
           <p>Diego Queiroz, known online as diegiwg. Developer and sysadmin working on servers, automation and developer tools. Maintainer of Devopness, mycro-db and other open-source projects. Linux, Go, Python and self-hosting are my daily drivers.</p>
           <p class="hint">Find me on GitHub, GitLab and LinkedIn. Personal lab, hand-written in HTML and CSS.</p>
-          <p class="hint">Generated with AI assistance.</p>
         </article>
         <article class="panel" id="contact">
           <h2><span class="prompt">#</span> contact</h2>
@@ -84,7 +80,7 @@
     </footer>
   </div>
 
-  <script id="terminal-data" type="application/json">{"strings": {"hint": "Type help to see commands.", "ready": "Interactive terminal ready.", "commands": {"help": "list available commands", "whoami": "who you are talking to", "about": "print the about text", "contact": "print contact channels", "ls": "list virtual files", "cat": "read a virtual file: cat \u003cfile\u003e", "clear": "clear the screen", "date": "show date and time", "games": "list games", "2048": "play 2048 in the terminal", "guess": "guess a number from 1 to 100", "exit": "leave the current game", "lang": "switch to the other language"}, "files": {"about.txt": "Diego Queiroz, known online as diegiwg. Developer and sysadmin into servers, automation and open source.", "links.txt": "GitHub: github.com/Diegiwg - GitLab: gitlab.com/Diegiwg - LinkedIn: linkedin.com/in/diego-silva-queiroz"}, "messages": {"unknown": "command not found: {cmd}. Type help.", "whoami": "diegiwg - Diego Queiroz. Developer and sysadmin.", "backToShell": "Back to shell.", "expandTerminal": "Maximize terminal", "restoreTerminal": "Restore terminal", "guessStart": "Guess a number between 1 and 100. Type a number or exit.", "guessHigh": "Too high. Try again.", "guessLow": "Too low. Try again.", "guessWin": "Correct! {n} tries.", "guessInvalid": "Type a number from 1 to 100.", "score": "Score", "best": "Best", "newGame": "New game", "exitGame": "Exit", "arrows": "Use arrow keys or the buttons below.", "win2048": "2048 reached! Keep playing or start a new game.", "over2048": "Game over. Score: {score}. Type 2048 to play again."}}, "owner": "diegiwg", "prompt": {"user": "visitor@diegiwg", "path": "~"}, "lang": "en"}</script>
+  <script id="terminal-data" type="application/json">{"strings": {"hint": "Type help to see commands.", "ready": "Interactive terminal ready.", "commands": {"help": "list available commands", "whoami": "who you are talking to", "about": "print the about text", "contact": "print contact channels", "ls": "list virtual files", "cat": "read a virtual file: cat \u003cfile\u003e", "clear": "clear the screen", "date": "show date and time", "games": "list games", "2048": "play 2048 in the terminal", "guess": "guess a number from 1 to 100", "exit": "leave the current game", "lang": "switch to the other language", "seed": "set a seed for repeatable games: seed \u003cnumber\u003e"}, "files": {"about.txt": "Diego Queiroz, known online as diegiwg. Developer and sysadmin into servers, automation and open source.", "links.txt": "GitHub: github.com/Diegiwg - GitLab: gitlab.com/Diegiwg - LinkedIn: linkedin.com/in/diego-silva-queiroz"}, "messages": {"unknown": "command not found: {cmd}. Type help.", "whoami": "diegiwg - Diego Queiroz. Developer and sysadmin.", "backToShell": "Back to shell.", "expandTerminal": "Maximize terminal", "restoreTerminal": "Restore terminal", "guessStart": "Guess a number between 1 and 100. Type a number or exit.", "guessHigh": "Too high. Try again.", "guessLow": "Too low. Try again.", "guessWin": "Correct! {n} tries.", "guessInvalid": "Type a number from 1 to 100.", "score": "Score", "best": "Best", "newGame": "New game", "exitGame": "Exit", "arrows": "Use arrow keys or the buttons below.", "gameKeys2048": "Arrows / WASD to move - R restart - Esc or Q exit", "gameKeysGuess": "Type a number and press Enter - R restart - Esc or Q exit", "seedSet": "Seed set to {seed}. Games are now repeatable.", "seedInvalid": "Usage: seed \u003cnumber\u003e", "win2048": "2048 reached! Keep playing or start a new game.", "over2048": "Game over. Score: {score}. Type 2048 to play again."}}, "owner": "diegiwg", "prompt": {"user": "visitor@diegiwg", "path": "~"}, "lang": "en"}</script>
   <script type="module" src="terminal/main.js"></script>
 </body>
 </html>

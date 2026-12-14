@@ -420,6 +420,10 @@ nav a.lang:focus-visible {
 #terminal-body { scrollbar-width: none; }
 #terminal-body::-webkit-scrollbar { display: none; }
 #term-output { min-width: 0; }
+#terminal-body:focus { outline: none; }
+#term-banner[hidden], .term-input-line[hidden] { display: none; }
+.game-input-line { margin: 8px 0 0; font-size: clamp(12px, 3.5vw, 14px); }
+.game-typed { color: var(--green); }
 
 .term-input-line { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
 .prompt-label { margin: 0; flex: none; white-space: nowrap; }

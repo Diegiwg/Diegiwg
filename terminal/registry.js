@@ -11,6 +11,7 @@ import guess from './commands/guess.js';
 import help from './commands/help.js';
 import lang from './commands/lang.js';
 import ls from './commands/ls.js';
+import seed from './commands/seed.js';
 import whoami from './commands/whoami.js';
 
-export const commands = [about, cat, clear, contact, date, exit, game2048, games, guess, help, lang, ls, whoami];
+export const commands = [about, cat, clear, contact, date, exit, game2048, games, guess, help, lang, ls, seed, whoami];

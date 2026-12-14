@@ -47,12 +47,10 @@ sections:
       title: about
       text: "Diego Queiroz, known online as diegiwg. Developer and sysadmin working on servers, automation and developer tools. Maintainer of Devopness, mycro-db and other open-source projects. Linux, Go, Python and self-hosting are my daily drivers."
       hint: "Find me on GitHub, GitLab and LinkedIn. Personal lab, hand-written in HTML and CSS."
-      note: "Generated with AI assistance."
     pt-BR:
       title: sobre
       text: "Diego Queiroz, conhecido online como diegiwg. Dev e sysadmin trabalhando com servidores, automação e ferramentas para desenvolvedores. Mantenedor do Devopness, mycro-db e outros projetos open-source. Linux, Go, Python e self-hosting são meu dia a dia."
       hint: "Me ache no GitHub, GitLab e LinkedIn. Laboratório pessoal, feito à mão em HTML e CSS."
-      note: "Gerado com ajuda de IA."
 
   - id: contact
     type: links
@@ -125,6 +123,7 @@ terminal:
       guess: "guess a number from 1 to 100"
       exit: "leave the current game"
       lang: "switch to the other language"
+      seed: "set a seed for repeatable games: seed <number>"
     files:
       about.txt: "Diego Queiroz, known online as diegiwg. Developer and sysadmin into servers, automation and open source."
       links.txt: "GitHub: github.com/Diegiwg - GitLab: gitlab.com/Diegiwg - LinkedIn: linkedin.com/in/diego-silva-queiroz"
@@ -144,6 +143,10 @@ terminal:
       newGame: "New game"
       exitGame: "Exit"
       arrows: "Use arrow keys or the buttons below."
+      gameKeys2048: "Arrows / WASD to move - R restart - Esc or Q exit"
+      gameKeysGuess: "Type a number and press Enter - R restart - Esc or Q exit"
+      seedSet: "Seed set to {seed}. Games are now repeatable."
+      seedInvalid: "Usage: seed <number>"
       win2048: "2048 reached! Keep playing or start a new game."
       over2048: "Game over. Score: {score}. Type 2048 to play again."
   pt-BR:
@@ -163,6 +166,7 @@ terminal:
       guess: "adivinha um número de 1 a 100"
       exit: "sai do jogo atual"
       lang: "troca para o outro idioma"
+      seed: "define uma seed para jogos repetíveis: seed <número>"
     files:
       about.txt: "Diego Queiroz, conhecido online como diegiwg. Dev e sysadmin de servidores, automação e open source."
       links.txt: "GitHub: github.com/Diegiwg - GitLab: gitlab.com/Diegiwg - LinkedIn: linkedin.com/in/diego-silva-queiroz"
@@ -182,5 +186,9 @@ terminal:
       newGame: "Novo jogo"
       exitGame: "Sair"
       arrows: "Use as setas do teclado ou os botões abaixo."
+      gameKeys2048: "Setas / WASD para mover - R reinicia - Esc ou Q sai"
+      gameKeysGuess: "Digite um número e Enter - R reinicia - Esc ou Q sai"
+      seedSet: "Seed definida como {seed}. Jogos repetíveis ativados."
+      seedInvalid: "Uso: seed <número>"
       win2048: "2048 alcançado! Continue jogando ou comece de novo."
       over2048: "Fim de jogo. Pontos: {score}. Digite 2048 para jogar de novo."

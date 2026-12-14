@@ -18,6 +18,7 @@ for (const cmd of commands) {
 
 const output = document.getElementById('term-output');
 const body = document.getElementById('terminal-body');
+const banner = document.getElementById('term-banner');
 const form = document.getElementById('term-form');
 const input = document.getElementById('term-input');
 const prompt = payload.prompt;
@@ -38,6 +39,11 @@ const ctx = {
   activeGame: null,
   history: [],
   historyIndex: 0,
+  rng: null,
+
+  random() {
+    return this.rng ? this.rng() : Math.random();
+  },
 
   print(text, className = 'line out') {
     const p = document.createElement('p');
@@ -79,7 +85,21 @@ const ctx = {
   setMode(mode, game = null) {
     this.mode = mode;
     this.activeGame = game;
-    input.placeholder = mode ? '' : (t.hint || '');
+    const inGame = Boolean(mode);
+    if (banner) banner.hidden = inGame;
+    form.hidden = inGame;
+    input.placeholder = inGame ? '' : (t.hint || '');
+    if (inGame) {
+      this.clear();
+      body.focus();
+    } else {
+      this.focus();
+    }
+  },
+
+  leaveGame() {
+    this.setMode(null, null);
+    this.clear();
   },
 };
 
@@ -160,5 +180,4 @@ if (expand && page) {
   });
 }
 
-ctx.print(t.ready);
 ctx.focus();

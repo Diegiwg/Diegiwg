@@ -13,14 +13,14 @@ let won = false;
 let over = false;
 let ctxRef = null;
 
-function spawn() {
+function spawn(ctx) {
   const empty = [];
   for (let r = 0; r < 4; r += 1) {
     for (let c = 0; c < 4; c += 1) if (board[r][c] === 0) empty.push([r, c]);
   }
   if (!empty.length) return;
-  const [r, c] = empty[Math.floor(Math.random() * empty.length)];
-  board[r][c] = Math.random() < 0.9 ? 2 : 4;
+  const [r, c] = empty[Math.floor(ctx.random() * empty.length)];
+  board[r][c] = ctx.random() < 0.9 ? 2 : 4;
 }
 
 function lineIndices(dir, index) {
@@ -77,7 +77,7 @@ function move(ctx, dir) {
     best = score;
     try { localStorage.setItem(BEST_KEY, String(best)); } catch { /* private mode */ }
   }
-  spawn();
+  spawn(ctx);
   render();
 
   if (!won && board.some((row) => row.includes(2048))) {
@@ -124,8 +124,8 @@ function newGame(ctx) {
   won = false;
   over = false;
   try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch { best = 0; }
-  spawn();
-  spawn();
+  spawn(ctx);
+  spawn(ctx);
   render();
 }
 
@@ -138,7 +138,7 @@ function buildNode(ctx) {
       <span class="game-score"></span>
       <span class="game-best"></span>
     </div>
-    <p class="line out">${escapeHTML(ctx.messages.arrows)}</p>
+    <p class="line out">${escapeHTML(ctx.messages.gameKeys2048)}</p>
     <pre class="game-board" aria-label="2048 board"></pre>
     <div class="game-controls">
       <button type="button" data-action="new">${escapeHTML(ctx.messages.newGame)}</button>
@@ -157,7 +157,7 @@ function buildNode(ctx) {
     if (button.dataset.action === 'new') newGame(ctxRef);
     if (button.dataset.action === 'exit') exit(ctxRef);
     if (button.dataset.dir) move(ctxRef, button.dataset.dir);
-    ctxRef.focus();
+    document.getElementById('terminal-body')?.focus();
   });
   return el;
 }
@@ -171,16 +171,16 @@ function exit(ctx) {
     node.remove();
     node = null;
   }
-  ctx.setMode(null, null);
-  ctx.print(ctx.messages.backToShell);
+  ctx.leaveGame();
 }
 
 function onInput(ctx, value) {
-  if (value.toLowerCase() === 'new') {
+  const key = value.toLowerCase();
+  if (key === 'new' || key === 'r') {
     newGame(ctx);
     return;
   }
-  ctx.print(ctx.messages.arrows);
+  ctx.print(ctx.messages.gameKeys2048);
 }
 
 const game = { onInput, exit };
@@ -191,7 +191,6 @@ export default {
   aliases: ['game'],
   run(ctx) {
     if (node) exit(ctx);
-    ctx.clear();
     ctxRef = ctx;
     newGame(ctx);
     node = buildNode(ctx);
@@ -204,15 +203,30 @@ export default {
         ArrowRight: 'right',
         ArrowUp: 'up',
         ArrowDown: 'down',
+        a: 'left',
+        d: 'right',
+        w: 'up',
+        s: 'down',
       };
-      const dir = dirs[event.key];
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      if (key === 'r') {
+        event.preventDefault();
+        newGame(ctx);
+        return;
+      }
+      if (key === 'Escape' || key === 'q') {
+        event.preventDefault();
+        exit(ctx);
+        return;
+      }
+      const dir = dirs[key];
       if (!dir) return;
       event.preventDefault();
       move(ctx, dir);
     };
     document.addEventListener('keydown', handler);
     render();
-    ctx.focus();
+    document.getElementById('terminal-body')?.focus();
   },
   onInput,
   exit,
