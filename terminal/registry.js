@@ -5,6 +5,7 @@ import cat from './commands/cat.js';
 import clear from './commands/clear.js';
 import contact from './commands/contact.js';
 import date from './commands/date.js';
+import drive from './commands/drive.js';
 import exit from './commands/exit.js';
 import flappy from './commands/flappy.js';
 import game2048 from './commands/game2048.js';
@@ -17,4 +18,4 @@ import seed from './commands/seed.js';
 import speed from './commands/speed.js';
 import whoami from './commands/whoami.js';
 
-export const commands = [about, blocky, cat, clear, contact, date, exit, flappy, game2048, games, guess, help, lang, ls, seed, speed, whoami];
+export const commands = [about, blocky, cat, clear, contact, date, drive, exit, flappy, game2048, games, guess, help, lang, ls, seed, speed, whoami];
