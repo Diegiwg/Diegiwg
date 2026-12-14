@@ -1,7 +1,7 @@
 // flappy - tiny ASCII Flappy Bird inside the terminal.
 
-import { escapeHTML, fill, showNotice, toggleMute, isMuted } from '../util.js';
-import { playFlap, playScore, playHit } from '../audio.js';
+import { escapeHTML, fill, showNotice, toggleMute } from '../util.js';
+import { playFlap, playScore, playHit, isMuted } from '../audio.js';
 
 const BEST_KEY = 'diegiwg-flappy-best';
 const W = 28;
