@@ -194,6 +194,13 @@ const spec = {
   name: 'drive',
   title: 'DRIVE',
   instructions: (ctx) => ctx.messages.gameKeysDrive,
+  dpad: true,
+  onPad(ctx, dir) {
+    if (dir === 'left') steer(-1);
+    if (dir === 'right') steer(1);
+    if (dir === 'up') accelerate();
+    if (dir === 'down') brake();
+  },
   fps: 24,
   setup,
   update,

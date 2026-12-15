@@ -153,6 +153,8 @@ const spec = {
   name: '2048',
   title: '2048',
   instructions: (ctx) => ctx.messages.gameKeys2048,
+  dpad: true,
+  onPad(ctx, dir) { move(ctx, dir); },
   setup,
   draw,
   onKey(ctx, key) {

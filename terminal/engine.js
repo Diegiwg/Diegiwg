@@ -102,6 +102,13 @@ export function startGame(ctx, spec) {
         <button type="button" data-action="sound" class="sound-toggle">${escapeHTML(isMuted() ? ctx.messages.soundOff : ctx.messages.soundOn)}</button>
         <button type="button" data-action="exit">${escapeHTML(ctx.messages.exitGame)}</button>
       </div>
+      ${spec.dpad ? `
+      <div class="game-dpad">
+        <button type="button" data-action="pad-up" aria-label="up">↑</button>
+        <button type="button" data-action="pad-left" aria-label="left">←</button>
+        <button type="button" data-action="pad-down" aria-label="down">↓</button>
+        <button type="button" data-action="pad-right" aria-label="right">→</button>
+      </div>` : ''}
       <p class="game-notice" aria-live="polite"></p>`;
 
     element.addEventListener('click', (event) => {
@@ -110,7 +117,10 @@ export function startGame(ctx, spec) {
         const action = button.dataset.action;
         if (action === 'sound') toggleSound();
         else if (action === 'exit') exit();
-        else actions.find((item) => item.id === action)?.run(gameCtx);
+        else if (action.startsWith('pad-')) {
+          spec.onPad?.(gameCtx, action.slice(4));
+          render();
+        } else actions.find((item) => item.id === action)?.run(gameCtx);
         return;
       }
       spec.onPointer?.(gameCtx);
