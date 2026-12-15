@@ -538,9 +538,13 @@ nav a.lang:focus-visible {
     gap: 4px;
     margin-top: 8px;
   }
+  .game-dpad button[data-action="pad-up"],
   .game-dpad button[data-dir="up"] { grid-column: 2; grid-row: 1; }
+  .game-dpad button[data-action="pad-left"],
   .game-dpad button[data-dir="left"] { grid-column: 1; grid-row: 2; }
+  .game-dpad button[data-action="pad-down"],
   .game-dpad button[data-dir="down"] { grid-column: 2; grid-row: 2; }
+  .game-dpad button[data-action="pad-right"],
   .game-dpad button[data-dir="right"] { grid-column: 3; grid-row: 2; }
 }
 
