@@ -50,6 +50,15 @@ export function playStart() {
   tone(440, 0.08, 'triangle', 0.05);
   setTimeout(() => tone(660, 0.1, 'triangle', 0.05), 90);
 }
+export function playJump() { tone(520, 0.09, 'square', 0.05); }
+export function playCoin() { tone(880, 0.06, 'square', 0.05); }
+export function playStomp() { tone(180, 0.07, 'sawtooth', 0.06); }
+export function playHurt() { tone(140, 0.25, 'sawtooth', 0.07); }
+export function playClear() {
+  tone(520, 0.1, 'triangle', 0.06);
+  setTimeout(() => tone(660, 0.1, 'triangle', 0.06), 100);
+  setTimeout(() => tone(880, 0.16, 'triangle', 0.06), 200);
+}
 
 export function toggleMute() {
   muted = !muted;

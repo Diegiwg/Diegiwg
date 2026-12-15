@@ -509,6 +509,14 @@ nav a.lang:focus-visible {
 .obs-car { color: var(--pink); }
 .obs-moto { color: var(--amber); }
 .obs-person { color: var(--green); }
+
+.game-mario .game-board { line-height: 1; letter-spacing: 0; }
+.mario-ground { color: var(--green); }
+.mario-platform { color: var(--cyan); }
+.mario-coin { color: var(--amber); text-shadow: 0 0 8px var(--amber); }
+.mario-flag { color: #fff; text-shadow: 0 0 8px #fff; }
+.mario-enemy { color: var(--pink); }
+.mario-player { color: var(--amber); text-shadow: 0 0 8px var(--amber); }
 .game-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .game-dpad { display: none; }
 .game button {

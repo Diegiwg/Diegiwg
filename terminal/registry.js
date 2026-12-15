@@ -14,8 +14,9 @@ import guess from './commands/guess.js';
 import help from './commands/help.js';
 import lang from './commands/lang.js';
 import ls from './commands/ls.js';
+import mario from './commands/mario.js';
 import seed from './commands/seed.js';
 import speed from './commands/speed.js';
 import whoami from './commands/whoami.js';
 
-export const commands = [about, blocky, cat, clear, contact, date, drive, exit, flappy, game2048, games, guess, help, lang, ls, seed, speed, whoami];
+export const commands = [about, blocky, cat, clear, contact, date, drive, exit, flappy, game2048, games, guess, help, lang, ls, mario, seed, speed, whoami];
