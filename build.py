@@ -130,6 +130,12 @@ def render_page(data, language, all_languages, out_path):
     badges = " ".join(f"<span>[ {esc(b)} ]</span>" for b in footer.get("badges", []))
     expand_label = esc(data["terminal"][code]["messages"]["expandTerminal"])
     js_href = rel(ROOT / "terminal" / "main.js", out_path.parent)
+    js_source = "".join(
+        p.read_text(encoding="utf-8")
+        for p in sorted((ROOT / "terminal").rglob("*.js"))
+    )
+    js_hash = hashlib.md5(js_source.encode("utf-8")).hexdigest()[:8]
+    js_href = f"{js_href}?v={js_hash}"
     payload = {
         "strings": data["terminal"][code],
         "owner": site["owner"],
