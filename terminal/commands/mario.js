@@ -130,11 +130,11 @@ function update(ctx) {
   const held = ctx.ui?.held;
   const direction = (held?.has('arrowleft') || held?.has('a') ? -1 : 0)
     + (held?.has('arrowright') || held?.has('d') ? 1 : 0);
-  px = Math.max(0, Math.min(mapW - 3, px + direction * 0.35));
+  px = Math.max(0, Math.min(mapW - 3, px + direction * 0.4));
   if (invuln > 0) invuln -= 1;
 
   onGround = false;
-  vy += 0.38;
+  vy += 0.3;
   py += vy;
 
   const cols = columns();
@@ -175,7 +175,7 @@ function update(ctx) {
     if (ex >= cols[0] - 1 && ex <= cols[2] && Math.floor(enemy.y) >= row && Math.floor(enemy.y) <= row + 1) {
       if (vy > 0 && row + 1 <= Math.floor(enemy.y) + 1) {
         enemy.dead = true;
-        vy = -3;
+        vy = -1.6;
         score += 20;
         playStomp();
         updateStatus(ctx);
@@ -254,8 +254,18 @@ const spec = {
   dpad: true,
   onPad(ctx, dir) {
     if (dir === 'up') jump();
+    if (dir === 'left') px = Math.max(0, px - 1);
+    if (dir === 'right') px = Math.min(mapW - 3, px + 1);
   },
   onKey(ctx, key) {
+    if (key === 'arrowleft' || key === 'a') {
+      px = Math.max(0, px - 1);
+      return true;
+    }
+    if (key === 'arrowright' || key === 'd') {
+      px = Math.min(mapW - 3, px + 1);
+      return true;
+    }
     if (key === ' ' || key === 'arrowup' || key === 'w') {
       jump();
       return true;
@@ -265,7 +275,7 @@ const spec = {
   actions: [
     { id: 'jump', label: (ctx) => ctx.messages.jumpButton, run: () => jump() },
   ],
-  fps: 24,
+  fps: 30,
   setup,
   update,
   draw,
