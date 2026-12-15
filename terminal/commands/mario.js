@@ -242,7 +242,7 @@ function draw() {
 
 function jump() {
   if (over || !onGround) return;
-  vy = -4.6;
+  vy = -1.9;
   onGround = false;
   playJump();
 }
